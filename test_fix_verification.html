@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Fix Verification</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        .debug { background: #f8f9fa; padding: 10px; border-radius: 3px; margin: 10px 0; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h2>🧪 Test Fix Verification</h2>
+    <p>This page tests the exact same data that was received from the AJAX response to verify the fix works.</p>
+    
+    <div class="test-section">
+        <h3>📊 Test with Real AJAX Data</h3>
+        <button onclick="testRealData()">Test with Real Data</button>
+        <div id="realDataResults"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>📊 Test Image Display Logic</h3>
+        <button onclick="testImageDisplay()">Test Image Display</button>
+        <div id="displayResults"></div>
+    </div>
+
+    <script>
+        function testRealData() {
+            // Use the exact same data from the AJAX response
+            var data = {
+                "id": "93",
+                "fname": "Paul Joshua",
+                "lname": "Candelario",
+                "property_images": "[\"uploads\\/property_images\\/68f09cf28dc68_1760599282.jpg\"]",
+                "id_image": "uploads/id_images/id_68f09cf28df59_1760599282.jpg"
+            };
+            
+            console.log('=== REAL DATA TEST ===');
+            console.log('Full data object:', data);
+            console.log('property_images:', data.property_images);
+            console.log('id_image:', data.id_image);
+            
+            // Use the exact same field mapping as pending_registrations.php
+            var propertyImagesField = data.property_images || data.property_photos || data.property_photo || data.images || data.photos || '';
+            var idImageField = data.id_image || data.upload_your_id || data.id_document || data.id_photo || data.owner_id || '';
+            
+            console.log('propertyImagesField result:', propertyImagesField);
+            console.log('idImageField result:', idImageField);
+            
+            // Use the exact same detection logic as pending_registrations.php
+            var hasPropertyImages = false;
+            var hasIdImage = false;
+            
+            // Check property images - more permissive
+            if (propertyImagesField && 
+                propertyImagesField !== 'null' && 
+                propertyImagesField !== '[]' && 
+                propertyImagesField.trim() !== '' && 
+                propertyImagesField.trim() !== 'null' && 
+                propertyImagesField.trim() !== '[]') {
+                
+                console.log('Property images field has content, checking...');
+                console.log('Property images field value:', propertyImagesField);
+                console.log('Property images field length:', propertyImagesField.length);
+                
+                // Try JSON parsing first
+                try {
+                    var parsed = JSON.parse(propertyImagesField);
+                    console.log('JSON parsing successful, parsed result:', parsed);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        hasPropertyImages = true;
+                        console.log('Property images JSON array detected:', parsed);
+                        console.log('Array length:', parsed.length);
+                    } else {
+                        console.log('Property images JSON array is empty or not an array');
+                    }
+                } catch (e) {
+                    console.log('JSON parsing failed:', e.message);
+                    // If not JSON, check if it's a single image path
+                    if (propertyImagesField.trim().length > 3 && propertyImagesField.includes('.')) {
+                        hasPropertyImages = true;
+                        console.log('Property images single path detected:', propertyImagesField);
+                    } else {
+                        console.log('Property images field does not look like a valid path');
+                    }
+                }
+            } else {
+                console.log('Property images field is empty or null');
+            }
+            
+            // Check ID image - more permissive
+            if (idImageField && 
+                idImageField !== 'null' && 
+                idImageField.trim() !== '' && 
+                idImageField.trim() !== 'null' && 
+                idImageField.trim().length > 3 && 
+                idImageField.includes('.')) {
+                hasIdImage = true;
+                console.log('ID image detected:', idImageField);
+                console.log('ID image length:', idImageField.length);
+            } else {
+                console.log('ID image field is empty or invalid');
+                console.log('ID image field value:', idImageField);
+                console.log('ID image field type:', typeof idImageField);
+                console.log('ID image field length:', idImageField ? idImageField.length : 0);
+            }
+            
+            console.log('Final detection results:');
+            console.log('hasPropertyImages:', hasPropertyImages);
+            console.log('hasIdImage:', hasIdImage);
+            console.log('========================');
+            
+            var html = '<div class="debug">';
+            html += '<h4>Real Data Test Results:</h4>';
+            html += '<p><strong>Property Images Field:</strong> ' + propertyImagesField + '</p>';
+            html += '<p><strong>ID Image Field:</strong> ' + idImageField + '</p>';
+            html += '<p class="' + (hasPropertyImages ? 'success' : 'error') + '">Property Images Detected: ' + (hasPropertyImages ? 'YES' : 'NO') + '</p>';
+            html += '<p class="' + (hasIdImage ? 'success' : 'error') + '">ID Image Detected: ' + (hasIdImage ? 'YES' : 'NO') + '</p>';
+            
+            if (hasPropertyImages && hasIdImage) {
+                html += '<p class="success"><strong>🎉 SUCCESS: Both images detected correctly!</strong></p>';
+            } elseif (hasPropertyImages || hasIdImage) {
+                html += '<p class="warning"><strong>⚠️ PARTIAL: Only some images detected</strong></p>';
+            } else {
+                html += '<p class="error"><strong>❌ FAILURE: No images detected</strong></p>';
+            }
+            html += '</div>';
+            
+            document.getElementById('realDataResults').innerHTML = html;
+        }
+        
+        function testImageDisplay() {
+            // Test the image display logic with the detected images
+            var data = {
+                "property_images": "[\"uploads\\/property_images\\/68f09cf28dc68_1760599282.jpg\"]",
+                "id_image": "uploads/id_images/id_68f09cf28df59_1760599282.jpg"
+            };
+            
+            var propertyImagesField = data.property_images;
+            var idImageField = data.id_image;
+            
+            var hasPropertyImages = false;
+            var hasIdImage = false;
+            
+            // Check property images
+            if (propertyImagesField && 
+                propertyImagesField !== 'null' && 
+                propertyImagesField !== '[]' && 
+                propertyImagesField.trim() !== '' && 
+                propertyImagesField.trim() !== 'null' && 
+                propertyImagesField.trim() !== '[]') {
+                
+                try {
+                    var parsed = JSON.parse(propertyImagesField);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        hasPropertyImages = true;
+                    }
+                } catch (e) {
+                    if (propertyImagesField.trim().length > 3 && propertyImagesField.includes('.')) {
+                        hasPropertyImages = true;
+                    }
+                }
+            }
+            
+            // Check ID image
+            if (idImageField && 
+                idImageField !== 'null' && 
+                idImageField.trim() !== '' && 
+                idImageField.trim() !== 'null' && 
+                idImageField.trim().length > 3 && 
+                idImageField.includes('.')) {
+                hasIdImage = true;
+            }
+            
+            var html = '<div class="debug">';
+            html += '<h4>Image Display Test Results:</h4>';
+            
+            if (hasPropertyImages) {
+                html += '<div style="background: #e8f5e8; padding: 15px; border-radius: 8px; border-left: 4px solid #28a745; margin: 10px 0;">';
+                html += '<h6 style="margin: 0 0 15px 0; color: #155724; font-weight: bold; font-size: 14px; text-align: center;"><i class="fa fa-images" style="margin-right: 8px;"></i> Property Documentation</h6>';
+                html += '<div style="text-align: center; padding: 15px; background: #fff; border-radius: 8px; border: 2px solid #28a745;">';
+                html += '<i class="fa fa-images" style="font-size: 32px; color: #28a745; margin-bottom: 10px;"></i>';
+                html += '<p style="margin: 0; color: #155724; font-size: 12px; font-weight: bold;">Property Images Available</p>';
+                html += '<p style="margin: 5px 0 0 0; color: #666; font-size: 10px;">Images uploaded successfully</p>';
+                html += '</div></div>';
+            } else {
+                html += '<div style="background: #f8d7da; padding: 15px; border-radius: 8px; border-left: 4px solid #dc3545; margin: 10px 0;">';
+                html += '<h6 style="margin: 0 0 15px 0; color: #721c24; font-weight: bold; font-size: 14px; text-align: center;"><i class="fa fa-exclamation-triangle" style="margin-right: 8px;"></i> Property Documentation</h6>';
+                html += '<div style="text-align: center; padding: 15px; background: #fff; border-radius: 8px; border: 2px solid #dc3545;">';
+                html += '<i class="fa fa-exclamation-triangle" style="font-size: 32px; color: #dc3545; margin-bottom: 10px;"></i>';
+                html += '<p style="margin: 0; color: #721c24; font-size: 12px; font-weight: bold;">No Property Images Uploaded</p>';
+                html += '<p style="margin: 5px 0 0 0; color: #666; font-size: 10px;">Property owner did not upload any images</p>';
+                html += '</div></div>';
+            }
+            
+            if (hasIdImage) {
+                html += '<div style="background: #e8f5e8; padding: 15px; border-radius: 8px; border-left: 4px solid #28a745; margin: 10px 0;">';
+                html += '<h6 style="margin: 0 0 15px 0; color: #155724; font-weight: bold; font-size: 14px; text-align: center;"><i class="fa fa-id-card" style="margin-right: 8px;"></i> Owner ID Verification</h6>';
+                html += '<div style="text-align: center; padding: 15px; background: #fff; border-radius: 8px; border: 2px solid #28a745;">';
+                html += '<i class="fa fa-id-card" style="font-size: 32px; color: #28a745; margin-bottom: 10px;"></i>';
+                html += '<p style="margin: 0; color: #155724; font-size: 12px; font-weight: bold;">ID Document Available</p>';
+                html += '<p style="margin: 5px 0 0 0; color: #666; font-size: 10px;">ID document uploaded successfully</p>';
+                html += '</div></div>';
+            } else {
+                html += '<div style="background: #f8d7da; padding: 15px; border-radius: 8px; border-left: 4px solid #dc3545; margin: 10px 0;">';
+                html += '<h6 style="margin: 0 0 15px 0; color: #721c24; font-weight: bold; font-size: 14px; text-align: center;"><i class="fa fa-exclamation-triangle" style="margin-right: 8px;"></i> Owner ID Verification</h6>';
+                html += '<div style="text-align: center; padding: 15px; background: #fff; border-radius: 8px; border: 2px solid #dc3545;">';
+                html += '<i class="fa fa-exclamation-triangle" style="font-size: 32px; color: #dc3545; margin-bottom: 10px;"></i>';
+                html += '<p style="margin: 0; color: #721c24; font-size: 12px; font-weight: bold;">No ID Document Uploaded</p>';
+                html += '<p style="margin: 5px 0 0 0; color: #666; font-size: 10px;">Property owner did not upload ID document</p>';
+                html += '</div></div>';
+            }
+            
+            html += '</div>';
+            
+            document.getElementById('displayResults').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

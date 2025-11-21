@@ -1,0 +1,31 @@
+{
+  "analysis_date": "2025-10-16T17:13:43.168037",
+  "total_properties": 60,
+  "date_range": {
+    "start": "2020-01-31T00:00:00",
+    "end": "2024-12-31T00:00:00"
+  },
+  "average_unit_value": 30399.453205933845,
+  "property_types": {
+    "Agricultural": 25,
+    "Residential": 19,
+    "Commercial": 16
+  },
+  "barangay_analysis": {
+    "count": {
+      "Bago": 11,
+      "Dulao": 17,
+      "Ma-ao": 16,
+      "Poblacion": 16
+    },
+    "mean": {
+      "Bago": 34229.69,
+      "Dulao": 29227.93,
+      "Ma-ao": 28897.88,
+      "Poblacion": 30512.48
+    }
+  },
+  "growth_rate": 23.062142555024238,
+  "next_month_prediction": 60076.95900913093,
+  "model_type": "simplified_analysis"
+}

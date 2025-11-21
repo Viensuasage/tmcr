@@ -1,0 +1,131 @@
+REDUNDANT FILES TO REMOVE
+========================
+
+This file lists all redundant files that should be removed to clean up your project.
+
+TEST FILES (all test_*.php and test_*.html):
+- test_coownership.php
+- test_user_system.php
+- test_user_management_links.php
+- test_user_management_access.php
+- test_user_management.php
+- test_users_table.php
+- test_simple.php
+- test_sidebar_visibility.php
+- test_sidebar_fix.php
+- test_sidebar_debug.php
+- test_script.php
+- test_script.html
+- test_role_display.php
+- test_operator_login.php
+- test_operator_login.html
+- test_land_assessment.php
+- test_ids.php
+- test_form_submission.php
+- test_form_debug.php
+- test_edit_delete_buttons.php
+- test_db_structure.php
+- test_coowner_submission.php
+- test_coowner_insertion.php
+- test_coowners_functionality.php
+- test_coowners_fix.php
+- test_coowners_display.php
+- test_coowners.php
+- test_building_assessment.php
+- test_building_assessment.html
+- test_assessment_levels.php
+
+FIX FILES (temporary fix scripts):
+- fix_co_owners_table.php
+- fix_classification_database.php
+- fix_classifications.php
+- final_fix_classifications.php
+- debug_assessment_table.php
+- nuclear_database_fix.php
+
+SETUP FILES (one-time setup scripts):
+- setup_multiple_properties.php
+- setup_assessment_tables.php
+- setup_coowners_table.php
+- setup.php
+
+MIGRATION FILES (one-time migration scripts):
+- migrate_to_unified_sidebar.php
+- migrate_sidebar.php
+- migrate_all_files.php
+- remove_unified_sidebar.php
+- verify_migration.php
+
+SQL FILES (database creation scripts):
+- create_co_owners_table.sql
+- create_coownership_tables.sql
+- create_property_table.sql
+- update_assessment_table.sql
+
+REDUNDANT ASSESSMENT FILES:
+- add_commercial_industrial_simple.php
+- add_commercial_industrial_only.php
+- add_missing_classifications.php
+- check_classifications.php
+- populate_assessment_levels.php
+
+UPDATE FILES (one-time update scripts):
+- update_property_type_to_classification.php
+- update_land_classifications.php
+- update_classification_types.php
+- update_classification_table.php
+- update_assessment_levels_with_kind.php
+- update_assessment_levels.php
+
+TEMPLATE AND EXAMPLE FILES:
+- template_example.php
+- run_insert_script.html
+- run_clean_script.html
+
+REDUNDANT MANAGEMENT FILES:
+- owner_management_fixed.php (keep only owner_management.php)
+- simple_user_management.php (keep only user_management.php)
+- simple_sidebar_test.php
+
+DOCUMENTATION FILES:
+- SIDEBAR_MIGRATION_GUIDE.md
+
+REDUNDANT TAX FILES:
+- owner_tax_computation.php (keep only tax_computation.php)
+- tax_calculator.php
+
+REDUNDANT PROPERTY FILES:
+- view_properties.php (keep only view_owner_properties.php)
+
+CORE FILES TO KEEP:
+==================
+- owner_management.php (Main owner management)
+- add_owner.php (Add new owners)
+- property_management.php (Property management)
+- manage_property_owners.php (Manage property owners)
+- view_owner_properties.php (View owner properties)
+- user_management.php (User management)
+- dashboard.php (Main dashboard)
+- assessment_management.php (Assessment management)
+- classification_management.php (Classification management)
+- add_assessment.php (Add assessments)
+- assessment_levels.php (Assessment levels)
+- tax_rate_settings.php (Tax rate settings)
+- tax_computation.php (Tax computation)
+- transactions.php (Transactions)
+- db_connect.php (Database connection)
+- add_new_user.php (Add new users)
+- add_commercial_industrial.php (Add commercial/industrial)
+- add_government_assessment.php (Add government assessment)
+- add_building_classifications.php (Add building classifications)
+- get_property_data.php (Get property data)
+- save_transaction.php (Save transactions)
+- upload_geojson.php (Upload GeoJSON)
+- navbar.php (Navigation bar)
+
+INSTRUCTIONS:
+============
+1. Run cleanup_redundant_files.php to automatically remove all redundant files
+2. OR manually delete the files listed above
+3. Keep only the core files listed in "CORE FILES TO KEEP"
+4. This will significantly reduce confusion and improve project organization

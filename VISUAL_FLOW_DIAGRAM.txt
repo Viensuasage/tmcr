@@ -1,0 +1,186 @@
+REAL-TIME UPDATE SYSTEM FLOW
+=====================================
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           REVISION APPROVAL PROCESS                            │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    [ADMIN] clicks "Approve" in pending_revisions.php
+                    │
+                    ▼
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │                    DATABASE TRANSACTIONS                               │
+    │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐        │
+    │  │   property      │  │   assessment    │  │     owner       │        │
+    │  │   table         │  │   table         │  │     table       │        │
+    │  │                 │  │                 │  │                 │        │
+    │  │ • Classification│  │ • unit_value    │  │ • Name          │        │
+    │  │ • Property Kind │  │ • Market Value  │  │ • Address       │        │
+    │  │ • Area          │  │ • Assessment    │  │ • Contact       │        │
+    │  └─────────────────┘  └─────────────────┘  └─────────────────┘        │
+    │                                                                       │
+    │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐        │
+    │  │ pending_        │  │ revision_       │  │ realtime_       │        │
+    │  │ registrations   │  │ history         │  │ updates         │        │
+    │  │                 │  │                 │  │                 │        │
+    │  │ • Sync data     │  │ • Track changes │  │ • Create record │        │
+    │  │ • Update status │  │ • Log activity  │  │ • Trigger API   │        │
+    │  └─────────────────┘  └─────────────────┘  └─────────────────┘        │
+    └─────────────────────────────────────────────────────────────────────────┘
+                    │
+                    ▼
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │                    REAL-TIME TRIGGERS                                  │
+    │                                                                       │
+    │  triggerRevisionApprovedUpdate()                                      │
+    │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐        │
+    │  │ Owner           │  │ WebSocket       │  │ API Polling     │        │
+    │  │ Notification    │  │ Broadcast       │  │ Trigger         │        │
+    │  │                 │  │                 │  │                 │        │
+    │  │ • Create notif  │  │ • Send to all   │  │ • Update API    │        │
+    │  │ • Email/SMS     │  │ • Send to owner │  │ • Poll clients  │        │
+    │  └─────────────────┘  └─────────────────┘  └─────────────────┘        │
+    └─────────────────────────────────────────────────────────────────────────┘
+                    │
+                    ▼
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │                    CLIENT-SIDE DETECTION                              │
+    │                                                                       │
+    │  ┌─────────────────┐              ┌─────────────────┐                 │
+    │  │   POLLING       │              │   WEBSOCKET     │                 │
+    │  │   METHOD        │              │   METHOD        │                 │
+    │  │                 │              │                 │                 │
+    │  │ • Every 10-15s  │              │ • Instant       │                 │
+    │  │ • Check API     │              │ • Real-time     │                 │
+    │  │ • Fetch updates │              │ • Push updates  │                 │
+    │  │ • Process data  │              │ • Process data  │                 │
+    │  └─────────────────┘              └─────────────────┘                 │
+    └─────────────────────────────────────────────────────────────────────────┘
+                    │
+                    ▼
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │                    PAGE-SPECIFIC UPDATES                              │
+    │                                                                       │
+    │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐        │
+    │  │ OWNER           │  │ OWNER           │  │ PROPERTY        │        │
+    │  │ PROPERTIES      │  │ MANAGEMENT      │  │ MANAGEMENT      │        │
+    │  │                 │  │                 │  │                 │        │
+    │  │ • Refresh list  │  │ • Show prompt   │  │ • Show prompt   │        │
+    │  │ • Update stats  │  │ • Notify user   │  │ • Notify user   │        │
+    │  │ • Show success  │  │ • Refresh btn   │  │ • Refresh btn   │        │
+    │  └─────────────────┘  └─────────────────┘  └─────────────────┘        │
+    │                                                                       │
+    │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐        │
+    │  │ PENDING         │  │ NOTIFICATIONS   │  │ USER            │        │
+    │  │ REVISIONS       │  │                 │  │ EXPERIENCE      │        │
+    │  │                 │  │                 │  │                 │        │
+    │  │ • Auto-refresh  │  │ • Toast alerts  │  │ • Seamless      │        │
+    │  │ • Remove item   │  │ • Success msgs  │  │ • Real-time     │        │
+    │  │ • Update status │  │ • Error alerts  │  │ • Consistent    │        │
+    │  └─────────────────┘  └─────────────────┘  └─────────────────┘        │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              API ENDPOINTS                                     │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    realtime_updates_api.php
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │                                                                       │
+    │  GET ?action=check_revision_updates                                    │
+    │  ┌─────────────────────────────────────────────────────────────────┐   │
+    │  │ • Query realtime_updates table                                 │   │
+    │  │ • Return recent 'revision_approved' records                    │   │
+    │  │ • JSON response with update data                               │   │
+    │  └─────────────────────────────────────────────────────────────────┘   │
+    │                                                                       │
+    │  GET ?action=get_owner_properties&owner_id=X                         │
+    │  ┌─────────────────────────────────────────────────────────────────┐   │
+    │  │ • Query pending_registrations for owner                        │   │
+    │  │ • Return updated property list                                 │   │
+    │  │ • Include owner information                                    │   │
+    │  └─────────────────────────────────────────────────────────────────┘   │
+    │                                                                       │
+    │  GET ?action=get_property_details&property_id=X                      │
+    │  ┌─────────────────────────────────────────────────────────────────┐   │
+    │  │ • Query property + assessment tables                          │   │
+    │  │ • Return complete property data                               │   │
+    │  │ • Include owner and location info                             │   │
+    │  └─────────────────────────────────────────────────────────────────┘   │
+    │                                                                       │
+    │  GET ?action=get_owner_summary&owner_id=X                            │
+    │  ┌─────────────────────────────────────────────────────────────────┐   │
+    │  │ • Query owner + property count                                │   │
+    │  │ • Return updated owner summary                                │   │
+    │  │ • Include contact information                                 │   │
+    │  └─────────────────────────────────────────────────────────────────┘   │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                            JAVASCRIPT MODULES                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    js/realtime_updates.js
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │                                                                       │
+    │  class RealtimeUpdates {                                              │
+    │    • startPolling() - Begin API polling                              │
+    │    • checkForUpdates() - Fetch updates from API                      │
+    │    • handleUpdates() - Process received updates                      │
+    │    • refreshPropertiesTable() - Update property list                 │
+    │    • showNotification() - Display user notifications                 │
+    │    • triggerPageUpdate() - Update specific pages                     │
+    │  }                                                                    │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+    js/websocket_client.js
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │                                                                       │
+    │  class WebSocketClient {                                              │
+    │    • connect() - Establish WebSocket connection                      │
+    │    • send() - Send messages to server                                │
+    │    • handleMessage() - Process incoming messages                     │
+    │    • reconnect() - Handle connection failures                        │
+    │    • onMessage() - Register message handlers                         │
+    │  }                                                                    │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              ERROR HANDLING                                    │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+    │   API FAILS     │    │ WEBSOCKET FAILS │    │ DATABASE FAILS  │
+    │                 │    │                 │    │                 │
+    │ • Log error     │    │ • Fallback to   │    │ • Rollback      │
+    │ • Continue      │    │   polling       │    │   transaction   │
+    │   polling       │    │ • Attempt       │    │ • Show error    │
+    │ • Show error    │    │   reconnect     │    │   message       │
+    │   notification  │    │ • Show status   │    │ • Log details   │
+    └─────────────────┘    └─────────────────┘    └─────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              PERFORMANCE OPTIMIZATION                         │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+    Database Level:
+    • Index realtime_updates table on (type, created_at)
+    • Clean old records (24+ hours old)
+    • Use efficient JOIN queries
+    • Connection pooling
+
+    Client Level:
+    • Debounce update calls (prevent spam)
+    • Efficient DOM updates (minimal re-renders)
+    • Request batching (combine multiple requests)
+    • Local caching (reduce API calls)
+
+    Server Level:
+    • Cache frequently accessed data
+    • Rate limiting (prevent abuse)
+    • Async processing (non-blocking)
+    • Load balancing (if needed)
+
+This complete flow ensures that when a revision is approved, the entire system
+updates in real-time, providing a seamless and consistent user experience
+across all pages and user roles.

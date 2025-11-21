@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Map Test</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        #map {
+            height: 600px;
+            width: 100%;
+            border: 2px solid #333;
+            margin: 20px 0;
+        }
+        .info-box {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            overflow: auto;
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🗺️ Simple Map Test - Property Display</h1>
+    
+    <div class="info-box">
+        <h3>📊 Map Status</h3>
+        <p id="status">Loading...</p>
+        <p id="property-count">Properties: <span id="count">0</span></p>
+    </div>
+    
+    <div id="map"></div>
+    
+    <div class="info-box">
+        <h3>📋 Raw API Response</h3>
+        <button onclick="testAPI()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            🔄 Reload API Data
+        </button>
+        <pre id="api-response">Click "Reload API Data" to fetch...</pre>
+    </div>
+    
+    <div class="info-box">
+        <h3>🐛 Console Logs</h3>
+        <pre id="console-logs"></pre>
+    </div>
+    
+    <script>
+        let map;
+        let consoleLog = [];
+        
+        // Override console.log to capture logs
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            const logEntry = args.map(arg => {
+                if (typeof arg === 'object') {
+                    return JSON.stringify(arg, null, 2);
+                }
+                return String(arg);
+            }).join(' ');
+            consoleLog.push(logEntry);
+            document.getElementById('console-logs').textContent = consoleLog.slice(-20).join('\n');
+        };
+        
+        // Initialize map
+        console.log('🗺️ Initializing map...');
+        map = L.map('map').setView([10.5350, 122.8236], 13); // Bago City coordinates
+        
+        L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            maxZoom: 20,
+            subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+            attribution: '© Google Maps'
+        }).addTo(map);
+        
+        console.log('✅ Map initialized');
+        
+        // Fetch and display properties
+        async function testAPI() {
+            try {
+                console.log('📡 Fetching properties from API...');
+                document.getElementById('status').innerHTML = '<span class="warning">⏳ Loading...</span>';
+                
+                const response = await fetch('get_registered_properties.php');
+                const data = await response.json();
+                
+                console.log('📦 API Response:', data);
+                document.getElementById('api-response').textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success) {
+                    console.log(`✅ Success! Found ${data.count} properties`);
+                    document.getElementById('status').innerHTML = `<span class="success">✅ Success! Found ${data.count} properties</span>`;
+                    document.getElementById('count').textContent = data.count;
+                    
+                    if (data.properties && data.properties.length > 0) {
+                        displayProperties(data.properties);
+                    } else {
+                        console.log('⚠️ No properties in response');
+                        document.getElementById('status').innerHTML = '<span class="warning">⚠️ API returned 0 properties</span>';
+                    }
+                } else {
+                    console.log('❌ API Error:', data.message);
+                    document.getElementById('status').innerHTML = `<span class="error">❌ Error: ${data.message}</span>`;
+                }
+            } catch (error) {
+                console.error('❌ Fetch error:', error);
+                document.getElementById('status').innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+                document.getElementById('api-response').textContent = `Error: ${error.message}`;
+            }
+        }
+        
+        function displayProperties(properties) {
+            console.log('🎨 Displaying properties on map...');
+            
+            properties.forEach((property, index) => {
+                console.log(`Processing property ${index + 1}:`, {
+                    pin: property.pin,
+                    lat: property.latitude,
+                    lng: property.longitude,
+                    area: property.area,
+                    type: property.kind_of_property
+                });
+                
+                const lat = parseFloat(property.latitude);
+                const lng = parseFloat(property.longitude);
+                const area = parseFloat(property.area) || 100;
+                
+                console.log(`🔍 Property ${property.pin}: lat=${lat}, lng=${lng}, area=${area}`);
+                
+                if (!lat || !lng || isNaN(lat) || isNaN(lng) || lat === 0 || lng === 0) {
+                    console.log(`⚠️ Skipping property ${property.pin} - invalid coordinates: lat=${lat}, lng=${lng}`);
+                    return;
+                }
+                
+                // Create a simple square polygon based on area
+                const sideLength = Math.sqrt(area);
+                const metersPerDegree = 111320;
+                const latOffset = (sideLength / 2) / metersPerDegree;
+                const lngOffset = (sideLength / 2) / (metersPerDegree * Math.cos(lat * Math.PI / 180));
+                
+                // Add small random offset to prevent overlapping (since all properties are at same location)
+                const randomOffsetLat = (Math.random() - 0.5) * 0.01; // Larger random offset
+                const randomOffsetLng = (Math.random() - 0.5) * 0.01;
+                
+                const adjustedLat = lat + randomOffsetLat;
+                const adjustedLng = lng + randomOffsetLng;
+                
+                const polygonCoords = [
+                    [adjustedLat + latOffset, adjustedLng - lngOffset],
+                    [adjustedLat + latOffset, adjustedLng + lngOffset],
+                    [adjustedLat - latOffset, adjustedLng + lngOffset],
+                    [adjustedLat - latOffset, adjustedLng - lngOffset]
+                ];
+                
+                // Determine color based on property type
+                let color = '#28a745'; // default green
+                if (property.kind_of_property?.toLowerCase() === 'building') {
+                    color = '#007bff'; // blue
+                } else if (property.kind_of_property?.toLowerCase() === 'machinery') {
+                    color = '#ffc107'; // yellow
+                }
+                
+                // Create polygon
+                const polygon = L.polygon(polygonCoords, {
+                    color: color,
+                    weight: 3,
+                    opacity: 0.8,
+                    fillColor: color,
+                    fillOpacity: 0.3
+                }).addTo(map);
+                
+                // Create center marker
+                const marker = L.marker([adjustedLat, adjustedLng], {
+                    icon: L.divIcon({
+                        className: 'center-marker',
+                        html: `<div style="background: ${color}; width: 16px; height: 16px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+                        iconSize: [16, 16],
+                        iconAnchor: [8, 8]
+                    })
+                }).addTo(map);
+                
+                // Add popup
+                const popupContent = `
+                    <div style="min-width: 200px;">
+                        <h4 style="margin: 0 0 10px 0;">${property.kind_of_property || 'Property'}</h4>
+                        <p><strong>PIN:</strong> ${property.pin || 'N/A'}</p>
+                        <p><strong>Owner:</strong> ${property.owner_name || 'N/A'}</p>
+                        <p><strong>Barangay:</strong> ${property.property_barangay_text || property.barangay || 'N/A'}</p>
+                        <p><strong>Area:</strong> ${property.area || 'N/A'} sq.m</p>
+                        <p><strong>Coordinates:</strong> ${lat}, ${lng}</p>
+                        <p><strong>Adjusted:</strong> ${adjustedLat.toFixed(6)}, ${adjustedLng.toFixed(6)}</p>
+                    </div>
+                `;
+                
+                polygon.bindPopup(popupContent);
+                marker.bindPopup(popupContent);
+                
+                console.log(`✅ Created polygon for ${property.pin} at [${adjustedLat.toFixed(6)}, ${adjustedLng.toFixed(6)}] (original: [${lat}, ${lng}])`);
+            });
+            
+            console.log('✅ All properties displayed!');
+        }
+        
+        // Auto-load on page load
+        window.addEventListener('load', () => {
+            console.log('🚀 Page loaded, fetching properties...');
+            testAPI();
+        });
+    </script>
+</body>
+</html>
+

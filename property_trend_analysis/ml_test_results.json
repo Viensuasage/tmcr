@@ -1,0 +1,14 @@
+{
+  "total_properties": 100,
+  "average_unit_value": 50198.90314014829,
+  "property_types": {
+    "Agricultural": 39,
+    "Commercial": 35,
+    "Residential": 26
+  },
+  "date_range": {
+    "start": "2020-01-31T00:00:00",
+    "end": "2028-04-30T00:00:00"
+  },
+  "test_completed": true
+}

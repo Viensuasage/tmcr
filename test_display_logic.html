@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Display Logic</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        .debug { background: #f8f9fa; padding: 10px; border-radius: 3px; margin: 10px 0; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h2>🧪 Test Display Logic</h2>
+    <p>This page tests the JavaScript display logic for images in pending registrations.</p>
+    
+    <div class="test-section">
+        <h3>📊 Test 1: Simulate Real Data</h3>
+        <button onclick="testRealData()">Test with Real Registration Data</button>
+        <div id="realDataResults"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>📊 Test 2: Simulate Empty Data</h3>
+        <button onclick="testEmptyData()">Test with Empty Data</button>
+        <div id="emptyDataResults"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>📊 Test 3: Simulate Malformed Data</h3>
+        <button onclick="testMalformedData()">Test with Malformed Data</button>
+        <div id="malformedDataResults"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>📊 Test 4: AJAX Data Test</h3>
+        <button onclick="testAjaxData()">Test AJAX Data Retrieval</button>
+        <div id="ajaxDataResults"></div>
+    </div>
+
+    <script>
+        // Simulate the image detection logic from pending_registrations.php
+        function testImageDetection(propertyImagesField, idImageField, testName) {
+            console.log('=== ' + testName + ' ===');
+            console.log('propertyImagesField:', propertyImagesField);
+            console.log('idImageField:', idImageField);
+            
+            var hasPropertyImages = false;
+            var hasIdImage = false;
+            
+            // Check property images - more permissive
+            if (propertyImagesField && 
+                propertyImagesField !== 'null' && 
+                propertyImagesField !== '[]' && 
+                propertyImagesField.trim() !== '' && 
+                propertyImagesField.trim() !== 'null' && 
+                propertyImagesField.trim() !== '[]') {
+                
+                console.log('Property images field has content, checking...');
+                
+                // Try JSON parsing first
+                try {
+                    var parsed = JSON.parse(propertyImagesField);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        hasPropertyImages = true;
+                        console.log('Property images JSON array detected:', parsed);
+                    } else {
+                        console.log('Property images JSON array is empty');
+                    }
+                } catch (e) {
+                    // If not JSON, check if it's a single image path
+                    if (propertyImagesField.trim().length > 3 && propertyImagesField.includes('.')) {
+                        hasPropertyImages = true;
+                        console.log('Property images single path detected:', propertyImagesField);
+                    } else {
+                        console.log('Property images field does not look like a valid path');
+                    }
+                }
+            } else {
+                console.log('Property images field is empty or null');
+            }
+            
+            // Check ID image - more permissive
+            if (idImageField && 
+                idImageField !== 'null' && 
+                idImageField.trim() !== '' && 
+                idImageField.trim() !== 'null' && 
+                idImageField.trim().length > 3 && 
+                idImageField.includes('.')) {
+                hasIdImage = true;
+                console.log('ID image detected:', idImageField);
+            } else {
+                console.log('ID image field is empty or invalid');
+            }
+            
+            console.log('Final detection results:');
+            console.log('hasPropertyImages:', hasPropertyImages);
+            console.log('hasIdImage:', hasIdImage);
+            
+            return { hasPropertyImages, hasIdImage };
+        }
+        
+        function testRealData() {
+            // Simulate real data from the database
+            var data = {
+                id: 77,
+                fname: 'Via',
+                lname: 'Vicentino',
+                property_images: '["uploads/property_images/68eacafd3a449_1760217853.jpg"]',
+                id_image: 'uploads/id_images/id_68eacafd3a810_1760217853.jpg'
+            };
+            
+            var propertyImagesField = data.property_images || '';
+            var idImageField = data.id_image || '';
+            
+            var results = testImageDetection(propertyImagesField, idImageField, 'REAL DATA TEST');
+            
+            var html = '<div class="debug">';
+            html += '<h4>Real Data Test Results:</h4>';
+            html += '<p><strong>Property Images:</strong> ' + propertyImagesField + '</p>';
+            html += '<p><strong>ID Image:</strong> ' + idImageField + '</p>';
+            html += '<p class="' + (results.hasPropertyImages ? 'success' : 'error') + '">Property Images Detected: ' + (results.hasPropertyImages ? 'YES' : 'NO') + '</p>';
+            html += '<p class="' + (results.hasIdImage ? 'success' : 'error') + '">ID Image Detected: ' + (results.hasIdImage ? 'YES' : 'NO') + '</p>';
+            html += '</div>';
+            
+            document.getElementById('realDataResults').innerHTML = html;
+        }
+        
+        function testEmptyData() {
+            // Simulate empty data
+            var data = {
+                id: 95,
+                fname: 'Ma. Moniza',
+                lname: 'Rodrigazo',
+                property_images: '[]',
+                id_image: null
+            };
+            
+            var propertyImagesField = data.property_images || '';
+            var idImageField = data.id_image || '';
+            
+            var results = testImageDetection(propertyImagesField, idImageField, 'EMPTY DATA TEST');
+            
+            var html = '<div class="debug">';
+            html += '<h4>Empty Data Test Results:</h4>';
+            html += '<p><strong>Property Images:</strong> ' + propertyImagesField + '</p>';
+            html += '<p><strong>ID Image:</strong> ' + idImageField + '</p>';
+            html += '<p class="' + (results.hasPropertyImages ? 'warning' : 'success') + '">Property Images Detected: ' + (results.hasPropertyImages ? 'YES (unexpected)' : 'NO (expected)') + '</p>';
+            html += '<p class="' + (results.hasIdImage ? 'warning' : 'success') + '">ID Image Detected: ' + (results.hasIdImage ? 'YES (unexpected)' : 'NO (expected)') + '</p>';
+            html += '</div>';
+            
+            document.getElementById('emptyDataResults').innerHTML = html;
+        }
+        
+        function testMalformedData() {
+            // Simulate malformed data
+            var data = {
+                id: 99,
+                fname: 'Test',
+                lname: 'User',
+                property_images: 'invalid json',
+                id_image: 'uploads/id_images/'
+            };
+            
+            var propertyImagesField = data.property_images || '';
+            var idImageField = data.id_image || '';
+            
+            var results = testImageDetection(propertyImagesField, idImageField, 'MALFORMED DATA TEST');
+            
+            var html = '<div class="debug">';
+            html += '<h4>Malformed Data Test Results:</h4>';
+            html += '<p><strong>Property Images:</strong> ' + propertyImagesField + '</p>';
+            html += '<p><strong>ID Image:</strong> ' + idImageField + '</p>';
+            html += '<p class="' + (results.hasPropertyImages ? 'success' : 'error') + '">Property Images Detected: ' + (results.hasPropertyImages ? 'YES' : 'NO') + '</p>';
+            html += '<p class="' + (results.hasIdImage ? 'success' : 'error') + '">ID Image Detected: ' + (results.hasIdImage ? 'YES' : 'NO') + '</p>';
+            html += '</div>';
+            
+            document.getElementById('malformedDataResults').innerHTML = html;
+        }
+        
+        function testAjaxData() {
+            // Test actual AJAX data retrieval
+            fetch('test_ajax_data.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        document.getElementById('ajaxDataResults').innerHTML = 
+                            '<div class="debug"><p class="error">Error: ' + data.error + '</p></div>';
+                        return;
+                    }
+                    
+                    var propertyImagesField = data.property_images || '';
+                    var idImageField = data.id_image || '';
+                    
+                    var results = testImageDetection(propertyImagesField, idImageField, 'AJAX DATA TEST');
+                    
+                    var html = '<div class="debug">';
+                    html += '<h4>AJAX Data Test Results:</h4>';
+                    html += '<p><strong>Registration ID:</strong> ' + data.id + '</p>';
+                    html += '<p><strong>Name:</strong> ' + data.fname + ' ' + data.lname + '</p>';
+                    html += '<p><strong>Property Images:</strong> ' + propertyImagesField + '</p>';
+                    html += '<p><strong>ID Image:</strong> ' + idImageField + '</p>';
+                    html += '<p class="' + (results.hasPropertyImages ? 'success' : 'error') + '">Property Images Detected: ' + (results.hasPropertyImages ? 'YES' : 'NO') + '</p>';
+                    html += '<p class="' + (results.hasIdImage ? 'success' : 'error') + '">ID Image Detected: ' + (results.hasIdImage ? 'YES' : 'NO') + '</p>';
+                    html += '</div>';
+                    
+                    document.getElementById('ajaxDataResults').innerHTML = html;
+                })
+                .catch(error => {
+                    document.getElementById('ajaxDataResults').innerHTML = 
+                        '<div class="debug"><p class="error">AJAX Error: ' + error.message + '</p></div>';
+                });
+        }
+    </script>
+</body>
+</html>

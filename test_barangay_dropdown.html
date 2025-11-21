@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Barangay Dropdown</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        select, input { padding: 8px; margin: 5px; width: 200px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Test Barangay Dropdown</h2>
+    
+    <div class="form-group">
+        <label>District</label>
+        <select name="district" id="district" onchange="updateBarangayOptions(this)">
+            <option value="">-- Select District --</option>
+            <option value="01">District 1</option>
+            <option value="02">District 2</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>Barangay</label>
+        <select name="barangay" id="barangay" onchange="generatePINFromBarangay(this)">
+            <option value="">-- Select Barangay --</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>PIN</label>
+        <input type="text" name="pin" id="pin" readonly placeholder="Select barangay first to generate PIN">
+    </div>
+    
+    <script>
+        // Bago City District and Barangay Mapping
+        const districtMapping = {
+            '01': '01', // District 1
+            '02': '02'  // District 2
+        };
+        
+        // Barangay mapping based on district
+        const barangayMapping = {
+            '01': [
+                { code: '0006', name: 'BAGROY' },
+                { code: '0007', name: 'BALINGASAG' },
+                { code: '0009', name: 'BUSAY' },
+                { code: '0010', name: 'CALUMANGAN' },
+                { code: '0011', name: 'CARIDAD' },
+                { code: '0012', name: 'DULAO' },
+                { code: '0014', name: 'LAG-ASAN' },
+                { code: '0018', name: 'MALINGIN' },
+                { code: '0019', name: 'NAPOLES' },
+                { code: '0020', name: 'PACOL' },
+                { code: '0001', name: 'POBLACION' },
+                { code: '0021', name: 'SAGASA' },
+                { code: '0022', name: 'SAMPNIT' },
+                { code: '0023', name: 'TABUNAN' },
+                { code: '0024', name: 'TALOC' }
+            ],
+            '02': [
+                { code: '0002', name: 'ABUANAN' },
+                { code: '0003', name: 'ALIANZA' },
+                { code: '0004', name: 'ATIPULUAN' },
+                { code: '0005', name: 'BACONG-MONTILLA' },
+                { code: '0008', name: 'BINUBUHAN' },
+                { code: '0016', name: 'DON JORGE L. ARANETA' },
+                { code: '0013', name: 'ILIJAN' },
+                { code: '0015', name: 'MA-AO BO' },
+                { code: '0017', name: 'MAILUM' }
+            ]
+        };
+        
+        // Function to update barangay options based on district selection
+        function updateBarangayOptions(districtSelect) {
+            console.log('updateBarangayOptions called with value:', districtSelect.value);
+            
+            const districtCode = districtSelect.value;
+            const barangaySelect = document.getElementById('barangay');
+            const pinInput = document.getElementById('pin');
+            
+            console.log('District code:', districtCode);
+            console.log('Barangay select element:', barangaySelect);
+            
+            // Clear existing options
+            barangaySelect.innerHTML = '<option value="">-- Select Barangay --</option>';
+            pinInput.value = '';
+            
+            if (districtCode && barangayMapping[districtCode]) {
+                console.log('Found barangays for district:', barangayMapping[districtCode]);
+                
+                // Populate barangay options
+                barangayMapping[districtCode].forEach(function(barangay) {
+                    console.log('Adding barangay:', barangay.name, 'with code:', barangay.code);
+                    const option = document.createElement('option');
+                    option.value = barangay.code;
+                    option.textContent = barangay.name;
+                    barangaySelect.appendChild(option);
+                });
+                
+                console.log('Total options in barangay select:', barangaySelect.options.length);
+            } else {
+                console.log('No barangays found for district:', districtCode);
+            }
+        }
+        
+        // Function to generate PIN from barangay selection
+        function generatePINFromBarangay(barangaySelect) {
+            console.log('generatePINFromBarangay called with value:', barangaySelect.value);
+            
+            const districtSelect = document.getElementById('district');
+            const pinInput = document.getElementById('pin');
+            
+            if (districtSelect.value && barangaySelect.value) {
+                const districtCode = districtSelect.value;
+                const barangayCode = barangaySelect.value;
+                const pin = `144-${districtCode}-${barangayCode}`;
+                pinInput.value = pin;
+                console.log('Generated PIN:', pin);
+            } else {
+                pinInput.value = '';
+            }
+        }
+        
+        // Test the functions on page load
+        window.onload = function() {
+            console.log('Page loaded, testing functions...');
+            console.log('District mapping:', districtMapping);
+            console.log('Barangay mapping:', barangayMapping);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+
+Subject: Test Email - 2025-10-07 14:40:39
+To: patriciovivien04@gmail.com
+From: TMCR System <tmcr_info@bccbsis.com>
+
+This is a test email saved to file.
+Time: 2025-10-07 14:40:39
+Content: This email would have been sent if SMTP was working.

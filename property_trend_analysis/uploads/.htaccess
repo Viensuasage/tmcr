@@ -1,0 +1,12 @@
+# Allow file uploads
+Options -Indexes
+<Files ~ "\.(jpg|jpeg|png|gif|pdf|doc|docx)$">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Security: Deny access to PHP files in uploads
+<Files ~ "\.php$">
+    Order allow,deny
+    Deny from all
+</Files>

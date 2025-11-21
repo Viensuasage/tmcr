@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Fix Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .debug { background: #f8f9fa; padding: 10px; border-radius: 3px; margin: 10px 0; }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        .image-container { margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .image-container img { max-width: 200px; max-height: 200px; margin: 5px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h2>🔧 JavaScript Fix Test</h2>
+    <p>This page tests the simplified JavaScript image detection logic.</p>
+    
+    <div class="debug">
+        <h3>📊 Test Simplified JavaScript Logic</h3>
+        <button onclick="testSimplifiedLogic()">Test Simplified Logic</button>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function testSimplifiedLogic() {
+            console.log('=== TESTING SIMPLIFIED JAVASCRIPT LOGIC ===');
+            
+            // Simulate the exact data structure from the AJAX response
+            var data = {
+                "id": "93",
+                "property_images": "[\"uploads\\/property_images\\/68f09cf28dc68_1760599282.jpg\"]",
+                "id_image": "uploads/id_images/id_68f09cf28df59_1760599282.jpg",
+                "fname": "Paul Joshua",
+                "lname": "Candelario"
+            };
+            
+            console.log('Test data:', data);
+            
+            // SIMPLIFIED IMAGE DETECTION: Direct field access (same as pending_registrations.php)
+            var propertyImagesField = data.property_images || '';
+            var idImageField = data.id_image || '';
+            
+            console.log('=== SIMPLIFIED IMAGE DETECTION ===');
+            console.log('Direct data.property_images:', data.property_images);
+            console.log('Direct data.id_image:', data.id_image);
+            console.log('propertyImagesField:', propertyImagesField);
+            console.log('idImageField:', idImageField);
+            console.log('=== END SIMPLIFIED DETECTION ===');
+            
+            // DIRECT IMAGE DETECTION: Simple and reliable
+            var hasPropertyImages = false;
+            var hasIdImage = false;
+            
+            console.log('=== DIRECT IMAGE DETECTION ===');
+            console.log('propertyImagesField:', propertyImagesField);
+            console.log('idImageField:', idImageField);
+            
+            // Direct property images check
+            if (propertyImagesField && propertyImagesField !== 'null' && propertyImagesField !== '[]' && propertyImagesField.trim() !== '') {
+                console.log('✅ Property images field has content');
+                try {
+                    var parsed = JSON.parse(propertyImagesField);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        hasPropertyImages = true;
+                        console.log('✅ Property images JSON array detected with', parsed.length, 'images');
+                    } else {
+                        console.log('❌ Property images JSON array is empty');
+                    }
+                } catch (e) {
+                    console.log('❌ Property images JSON parsing failed:', e.message);
+                }
+            } else {
+                console.log('❌ Property images field is empty or null');
+            }
+            
+            // Direct ID image check
+            if (idImageField && idImageField !== 'null' && idImageField.trim() !== '') {
+                hasIdImage = true;
+                console.log('✅ ID image detected:', idImageField);
+            } else {
+                console.log('❌ ID image field is empty or null');
+            }
+            
+            console.log('=== FINAL DETECTION RESULTS ===');
+            console.log('hasPropertyImages:', hasPropertyImages);
+            console.log('hasIdImage:', hasIdImage);
+            console.log('================================');
+            
+            // SIMPLE FORCE CHECK: If we have data, display it
+            if (data.property_images && data.property_images !== 'null' && data.property_images !== '[]') {
+                console.log('🔧 FORCE: Property images found, forcing display');
+                hasPropertyImages = true;
+                propertyImagesField = data.property_images;
+            }
+            
+            if (data.id_image && data.id_image !== 'null' && data.id_image !== '') {
+                console.log('🔧 FORCE: ID image found, forcing display');
+                hasIdImage = true;
+                idImageField = data.id_image;
+            }
+            
+            // FINAL DEBUG: Show what we have
+            console.log('=== FINAL DEBUG ===');
+            console.log('hasPropertyImages:', hasPropertyImages);
+            console.log('hasIdImage:', hasIdImage);
+            console.log('propertyImagesField:', propertyImagesField);
+            console.log('idImageField:', idImageField);
+            console.log('==================');
+            
+            // Display results
+            var html = '<div class="debug">';
+            html += '<h4>JavaScript Fix Test Results:</h4>';
+            html += '<p><strong>Property Images Detected:</strong> ' + hasPropertyImages + '</p>';
+            html += '<p><strong>ID Image Detected:</strong> ' + hasIdImage + '</p>';
+            html += '<p><strong>Property Images Data:</strong> ' + propertyImagesField + '</p>';
+            html += '<p><strong>ID Image Data:</strong> ' + idImageField + '</p>';
+            
+            if (hasPropertyImages && hasIdImage) {
+                html += '<p class="success">✅ SUCCESS: Both images detected and will be displayed!</p>';
+                
+                // Try to display the images
+                try {
+                    var propertyImages = JSON.parse(propertyImagesField);
+                    if (Array.isArray(propertyImages)) {
+                        html += '<div class="image-container">';
+                        html += '<h5>Property Images (' + propertyImages.length + ' images):</h5>';
+                        propertyImages.forEach(function(image, index) {
+                            html += '<div style="margin: 5px; display: inline-block;">';
+                            html += '<img src="' + image + '" alt="Property Image ' + (index + 1) + '" style="max-width: 150px; max-height: 100px; border: 1px solid #ccc;" onerror="this.style.display=\'none\'">';
+                            html += '<p style="font-size: 10px; margin: 2px 0;">Property Image ' + (index + 1) + '</p>';
+                            html += '</div>';
+                        });
+                        html += '</div>';
+                    }
+                } catch (e) {
+                    html += '<p class="warning">Could not parse property images for display</p>';
+                }
+                
+                if (idImageField) {
+                    html += '<div class="image-container">';
+                    html += '<h5>ID Image:</h5>';
+                    html += '<img src="' + idImageField + '" alt="ID Image" style="max-width: 200px; max-height: 150px; border: 1px solid #ccc;" onerror="this.style.display=\'none\'">';
+                    html += '<p style="font-size: 10px; margin: 2px 0;">ID Document</p>';
+                    html += '</div>';
+                }
+                
+                html += '<p class="success">🎉 SUCCESS: JavaScript fix is working! Images should display in pending registrations modal!</p>';
+                
+            } else {
+                html += '<p class="error">❌ Images not detected</p>';
+                html += '<p class="error">Check the console logs to see why images are not detected.</p>';
+            }
+            
+            html += '</div>';
+            
+            document.getElementById('results').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+    "enable_emails": true,
+    "email_logging": true,
+    "smtp_host": "mail.bccbsis.com",
+    "smtp_port": 587,
+    "smtp_username": "tmcr_info@bccbsis.com",
+    "smtp_password": "v=IC1Tcc6Z7",
+    "from_email": "tmcr_info@bccbsis.com",
+    "from_name": "Bago City Assessor Office",
+    "use_phpmailer": true,
+    "fallback_to_basic_mail": true
+}

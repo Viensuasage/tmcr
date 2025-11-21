@@ -1,0 +1,13 @@
+# Minimal requirements for ML Forecasting API
+# Install with: pip install -r ml_requirements.txt
+
+# Database connectivity (REQUIRED)
+pymysql>=1.0.0
+
+# Data processing (REQUIRED)
+pandas>=1.5.0
+numpy>=1.21.0
+
+# Time Series ML (OPTIONAL - but recommended for better predictions)
+statsmodels>=0.13.0
+

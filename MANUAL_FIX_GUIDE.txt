@@ -1,0 +1,55 @@
+========================================
+    TMCR GIS Database Fix Guide
+========================================
+
+PROBLEM: Database connection failed: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+
+SOLUTION 1: XAMPP Control Panel (RECOMMENDED)
+==============================================
+1. Right-click on "C:\xampp123\xampp-control.exe"
+2. Select "Run as administrator"
+3. Click "Start" next to MySQL
+4. Wait for it to show "Running" status
+5. Click "Start" next to Apache (if not already running)
+
+SOLUTION 2: Command Line (Run as Administrator)
+===============================================
+1. Press Windows + X
+2. Select "Windows PowerShell (Admin)" or "Terminal (Admin)"
+3. Run these commands:
+   cd C:\xampp123
+   .\mysql\bin\mysqld.exe --install
+   net start mysql
+
+SOLUTION 3: Services Manager
+============================
+1. Press Windows + R
+2. Type "services.msc" and press Enter
+3. Find "MySQL" or "MariaDB" service
+4. Right-click and select "Start"
+5. Set startup type to "Automatic" if desired
+
+SOLUTION 4: Use the Fix Script
+==============================
+1. Right-click on "FIX_DATABASE.bat"
+2. Select "Run as administrator"
+3. Follow the on-screen instructions
+
+VERIFY THE FIX
+==============
+1. Check if port 3306 is active: netstat -an | findstr :3306
+2. Try accessing phpMyAdmin: http://localhost/phpmyadmin
+3. Visit your application: http://localhost/capstone1/
+
+TROUBLESHOOTING
+===============
+- If MySQL won't start, check Windows Event Viewer for errors
+- Make sure no other application is using port 3306
+- Try restarting your computer and running XAMPP again
+- Check if Windows Firewall is blocking the connection
+
+IMPORTANT NOTES
+===============
+- You must restart XAMPP services every time you restart your computer
+- Always run XAMPP Control Panel as Administrator
+- If you get permission errors, run as Administrator

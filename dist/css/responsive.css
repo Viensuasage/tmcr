@@ -1,0 +1,1242 @@
+/* ====================================================================
+   COMPREHENSIVE MOBILE RESPONSIVE STYLES FOR TMCR & GIS SYSTEM
+   This file ensures full mobile responsiveness while preserving all
+   existing features, styles, and layouts
+   ==================================================================== */
+
+/* ============================================================
+   1. BASE RESPONSIVE STYLES
+   ============================================================ */
+
+/* Ensure proper viewport behavior */
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+/* Prevent horizontal scroll */
+.wrapper {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* ============================================================
+   2. MOBILE SIDEBAR RESPONSIVE STYLES
+   ============================================================ */
+
+@media (max-width: 991.98px) {
+    /* Mobile sidebar - hidden by default, slides in from left */
+    .main-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.25s ease-in-out !important;
+        z-index: 1050 !important;
+        width: 250px !important;
+        height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Show sidebar when menu is open */
+    body.sidebar-open .main-sidebar {
+        transform: translateX(0) !important;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3) !important;
+        z-index: 1055 !important;
+        pointer-events: auto !important;
+    }
+
+    /* Dark overlay for mobile sidebar - BEHIND the sidebar */
+    body.sidebar-open::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 1048;
+        animation: fadeIn 0.3s ease;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        pointer-events: auto !important;
+    }
+    
+    /* Ensure sidebar content is clickable */
+    body.sidebar-open .main-sidebar * {
+        pointer-events: auto !important;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Prevent body scroll when sidebar is open */
+    body.sidebar-open {
+        overflow: hidden !important;
+        position: fixed !important;
+        width: 100% !important;
+    }
+
+    /* Make sure hamburger button is clickable */
+    .main-header .navbar-nav [data-widget="pushmenu"] {
+        position: relative;
+        z-index: 1060;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        pointer-events: auto !important;
+    }
+    
+    /* Ensure navbar is above overlay */
+    .main-header {
+        z-index: 1060 !important;
+        position: relative !important;
+    }
+
+    /* Content wrapper takes full width on mobile */
+    .content-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 10px !important;
+    }
+
+    /* Header takes full width on mobile */
+    .main-header {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Sidebar menu button more visible on mobile */
+    .navbar-nav .nav-link[data-widget="pushmenu"] {
+        font-size: 1.2rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* ============================================================
+   3. RESPONSIVE NAVIGATION BAR
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Stack navbar items vertically on small screens */
+    .navbar-nav.ml-auto {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .navbar-nav .nav-item {
+        margin: 5px;
+    }
+
+    /* Adjust profile image size on mobile */
+    .profile-img-nav {
+        width: 28px !important;
+        height: 28px !important;
+        margin-right: 5px !important;
+    }
+
+    /* Make navbar links smaller on mobile */
+    .navbar-nav .nav-link {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    /* Hide text, show icon only on very small screens */
+    .navbar-nav .nav-link span {
+        display: none;
+    }
+
+    /* Make logout button icon-only on mobile */
+    .navbar-nav .nav-link .fa-sign-out-alt {
+        margin: 0;
+    }
+}
+
+/* ============================================================
+   4. RESPONSIVE CARDS & BOXES
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Cards stack properly on mobile */
+    .card {
+        margin-bottom: 15px;
+    }
+
+    .card-header {
+        padding: 10px 15px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+    }
+
+    /* Small boxes responsive */
+    .small-box {
+        margin-bottom: 15px;
+    }
+
+    .small-box .inner h3 {
+        font-size: 1.5rem;
+    }
+
+    .small-box .inner p {
+        font-size: 0.875rem;
+    }
+
+    .small-box .icon {
+        font-size: 3rem;
+    }
+
+    /* Info boxes responsive */
+    .info-box {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .info-box-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+
+    .info-box-content {
+        padding: 10px;
+    }
+}
+
+/* ============================================================
+   5. RESPONSIVE TABLES
+   ============================================================ */
+
+@media (max-width: 991.98px) {
+    /* Make tables scrollable horizontally */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Wrap table in responsive container if not already */
+    table {
+        min-width: 100%;
+    }
+
+    /* Adjust table font size on mobile */
+    .table {
+        font-size: 0.875rem;
+    }
+
+    .table thead th {
+        font-size: 0.875rem;
+        padding: 8px;
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        padding: 8px;
+        word-break: break-word;
+    }
+
+    /* Action buttons in tables */
+    .table .btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+        margin: 2px;
+    }
+
+    .table .btn i {
+        margin: 0;
+    }
+}
+
+/* Alternative: Stack table on mobile (for small tables) */
+@media (max-width: 575.98px) {
+    .table-mobile-stack {
+        display: block;
+    }
+
+    .table-mobile-stack thead {
+        display: none;
+    }
+
+    .table-mobile-stack tbody,
+    .table-mobile-stack tr,
+    .table-mobile-stack td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-mobile-stack tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 10px;
+        background: #f9f9f9;
+    }
+
+    .table-mobile-stack td {
+        padding: 8px;
+        text-align: right;
+        position: relative;
+        padding-left: 50%;
+        border: none;
+    }
+
+    .table-mobile-stack td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+        text-align: left;
+    }
+}
+
+/* ============================================================
+   6. RESPONSIVE FORMS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Form groups take full width */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .form-label,
+    label {
+        font-size: 0.875rem;
+        margin-bottom: 5px;
+    }
+
+    /* Stack form rows on mobile */
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-row > [class*="col-"] {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 15px;
+    }
+
+    /* Adjust input groups */
+    .input-group {
+        flex-wrap: wrap;
+    }
+
+    .input-group-prepend,
+    .input-group-append {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    /* Form buttons stack on mobile */
+    .form-group .btn,
+    .btn-group .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* Select2 dropdowns */
+    .select2-container {
+        width: 100% !important;
+    }
+}
+
+/* ============================================================
+   7. RESPONSIVE MODALS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Modals take full screen on mobile */
+    .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        height: 100vh;
+    }
+
+    .modal-content {
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+
+    .modal-header {
+        padding: 15px;
+    }
+
+    .modal-body {
+        padding: 15px;
+        overflow-y: auto;
+        max-height: calc(100vh - 120px);
+    }
+
+    .modal-footer {
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    /* Larger modal title on mobile */
+    .modal-title {
+        font-size: 1.1rem;
+    }
+
+    /* Close button more accessible */
+    .modal-header .close {
+        padding: 15px;
+        margin: -15px -15px -15px auto;
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================================
+   8. RESPONSIVE GRID SYSTEM
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Force columns to stack on mobile */
+    .row > [class*="col-"] {
+        margin-bottom: 15px;
+    }
+
+    /* Full width columns on mobile */
+    .col-mobile-12 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* Bootstrap columns responsive override */
+    .col-lg-3,
+    .col-lg-4,
+    .col-lg-6,
+    .col-lg-8,
+    .col-lg-9,
+    .col-md-3,
+    .col-md-4,
+    .col-md-6,
+    .col-md-8,
+    .col-md-9 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* ============================================================
+   9. RESPONSIVE BUTTONS & ACTIONS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Buttons stack vertically on mobile */
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-group .btn {
+        width: 100%;
+        margin-bottom: 5px;
+        border-radius: 0.25rem !important;
+    }
+
+    /* Action buttons in headers */
+    .card-header .btn,
+    .content-header .btn {
+        font-size: 0.875rem;
+        padding: 0.375rem 0.75rem;
+    }
+
+    /* Icon-only buttons on small screens */
+    .btn-mobile-icon-only .btn-text {
+        display: none;
+    }
+
+    .btn-mobile-icon-only i {
+        margin: 0;
+    }
+}
+
+/* ============================================================
+   10. RESPONSIVE BREADCRUMBS & HEADERS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Content header responsive */
+    .content-header {
+        padding: 10px 15px;
+    }
+
+    .content-header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    /* Breadcrumbs stack on mobile */
+    .breadcrumb {
+        font-size: 0.75rem;
+        padding: 0.5rem;
+        margin-bottom: 10px;
+    }
+
+    .breadcrumb-item {
+        font-size: 0.75rem;
+    }
+
+    /* Stack breadcrumb with title */
+    .content-header .row {
+        flex-direction: column;
+    }
+
+    .breadcrumb.float-sm-right {
+        float: none !important;
+        margin-top: 10px;
+    }
+}
+
+/* ============================================================
+   11. RESPONSIVE CHARTS & GRAPHS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Charts responsive */
+    .chart {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    canvas {
+        max-width: 100%;
+        height: auto !important;
+    }
+
+    /* Chart.js container */
+    .chartjs-render-monitor {
+        max-width: 100%;
+    }
+}
+
+/* ============================================================
+   12. RESPONSIVE ALERTS & NOTIFICATIONS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Alerts full width on mobile */
+    .alert {
+        margin-bottom: 15px;
+        font-size: 0.875rem;
+        padding: 10px 15px;
+    }
+
+    .alert-dismissible .close {
+        padding: 0.5rem;
+        font-size: 1.25rem;
+    }
+
+    /* Toast notifications */
+    .toast {
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+}
+
+/* ============================================================
+   13. RESPONSIVE PAGINATION
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Pagination responsive */
+    .pagination {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .page-item {
+        margin: 2px;
+    }
+
+    .page-link {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    /* Hide some pagination items on mobile */
+    .pagination .page-item:not(.active):not(.disabled):not(:first-child):not(:last-child) {
+        display: none;
+    }
+
+    /* Show only first, last, previous, next, and active */
+    .pagination .page-item.active,
+    .pagination .page-item:first-child,
+    .pagination .page-item:last-child,
+    .pagination .page-item:nth-child(2),
+    .pagination .page-item:nth-last-child(2) {
+        display: block;
+    }
+}
+
+/* ============================================================
+   14. RESPONSIVE TABS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Tabs stack vertically on mobile */
+    .nav-tabs {
+        flex-direction: column;
+        border-bottom: none;
+    }
+
+    .nav-tabs .nav-link {
+        border: 1px solid #ddd;
+        border-radius: 0;
+        margin-bottom: -1px;
+    }
+
+    .nav-tabs .nav-link.active {
+        border-color: #007bff;
+        background: #007bff;
+        color: white;
+    }
+
+    /* Pills responsive */
+    .nav-pills {
+        flex-direction: column;
+    }
+
+    .nav-pills .nav-link {
+        margin-bottom: 5px;
+    }
+}
+
+/* ============================================================
+   15. RESPONSIVE DROPDOWNS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Dropdowns full width on mobile */
+    .dropdown-menu {
+        min-width: 100%;
+        max-width: 100vw;
+        border-radius: 0;
+    }
+
+    .dropdown-item {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* ============================================================
+   16. RESPONSIVE IMAGES & MEDIA
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Images responsive */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .img-thumbnail {
+        padding: 0.25rem;
+    }
+
+    /* Video responsive */
+    video,
+    iframe {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Embedded content */
+    .embed-responsive {
+        margin-bottom: 15px;
+    }
+}
+
+/* ============================================================
+   17. RESPONSIVE DASHBOARD SPECIFIC
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Dashboard info boxes */
+    .dashboard-content .row {
+        margin: 0;
+    }
+
+    .dashboard-content .col-lg-3,
+    .dashboard-content .col-lg-4,
+    .dashboard-content .col-lg-6 {
+        padding-left: 7.5px;
+        padding-right: 7.5px;
+    }
+
+    /* Recent items list */
+    .recent-item {
+        padding: 10px !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* Property details grid */
+    .recent-item .row {
+        flex-direction: column;
+    }
+
+    .recent-item [class*="col-"] {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* Details sections */
+    .recent-item > div[style*="grid"] {
+        display: block !important;
+    }
+
+    .recent-item > div[style*="grid"] > div {
+        margin-bottom: 8px;
+    }
+}
+
+/* ============================================================
+   18. RESPONSIVE INDEX/HOME PAGE
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Hero section */
+    .hero-section {
+        padding: 60px 0 80px 0;
+    }
+
+    .hero-title {
+        font-size: 2rem !important;
+        line-height: 1.3;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem !important;
+    }
+
+    .hero-bg {
+        background-size: cover;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-hero {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* Features section */
+    .features-section {
+        padding: 30px 0;
+    }
+
+    .section-title {
+        font-size: 1.75rem !important;
+        margin-bottom: 20px;
+    }
+
+    .feature-card {
+        margin-bottom: 15px;
+        padding: 20px;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .feature-title {
+        font-size: 1.1rem;
+    }
+
+    /* About section */
+    .about-section {
+        padding: 30px 0;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Contact section */
+    .contact-section {
+        padding: 30px 0;
+    }
+
+    .contact-info {
+        padding: 15px;
+    }
+
+    .contact-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 30px 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .footer-section {
+        margin-bottom: 20px;
+    }
+}
+
+/* ============================================================
+   19. RESPONSIVE LOGIN & AUTH PAGES
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Login container */
+    .login-container {
+        margin: 10px;
+        max-width: 100%;
+        width: calc(100% - 20px);
+    }
+
+    .login-header {
+        padding: 20px;
+    }
+
+    .login-body {
+        padding: 20px;
+    }
+
+    /* Back button */
+    .back-button {
+        padding: 8px 15px;
+        font-size: 0.875rem;
+    }
+
+    /* Auth forms */
+    .auth-form .form-group {
+        margin-bottom: 15px;
+    }
+
+    .auth-form .btn {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   20. RESPONSIVE PROPERTY MANAGEMENT
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Property cards */
+    .property-card {
+        margin-bottom: 15px;
+    }
+
+    .property-card .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .property-card .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    /* Property details */
+    .property-details-grid {
+        display: block !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    .property-details-grid > div {
+        margin-bottom: 10px;
+    }
+}
+
+/* ============================================================
+   21. RESPONSIVE DATA TABLES (DataTables plugin)
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* DataTables wrapper */
+    .dataTables_wrapper {
+        padding: 0;
+    }
+
+    /* DataTables controls */
+    .dataTables_length,
+    .dataTables_filter {
+        margin-bottom: 10px;
+    }
+
+    .dataTables_length select,
+    .dataTables_filter input {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    /* DataTables info and pagination */
+    .dataTables_info,
+    .dataTables_paginate {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    /* Make DataTable scrollable horizontally */
+    .dataTables_scroll {
+        overflow-x: auto;
+    }
+
+    /* Responsive table styling */
+    table.dataTable {
+        width: 100% !important;
+    }
+
+    table.dataTable thead th,
+    table.dataTable tbody td {
+        white-space: nowrap;
+    }
+}
+
+/* ============================================================
+   22. RESPONSIVE MAPS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Map container */
+    #map {
+        height: 400px !important;
+        margin-bottom: 15px;
+    }
+
+    /* Map controls */
+    .leaflet-control-container {
+        font-size: 0.875rem;
+    }
+
+    .leaflet-control-zoom {
+        margin: 10px !important;
+    }
+
+    /* Map popup */
+    .leaflet-popup-content {
+        font-size: 0.875rem;
+        padding: 10px;
+    }
+}
+
+/* ============================================================
+   23. RESPONSIVE FIXES FOR SPECIFIC PAGES
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Pending registrations page */
+    .pending-registrations .card {
+        margin-bottom: 15px;
+    }
+
+    /* Revision history page */
+    .revision-history-item {
+        padding: 10px;
+    }
+
+    /* Assessment management */
+    .assessment-form .form-row {
+        flex-direction: column;
+    }
+
+    /* Owner dashboard */
+    .owner-dashboard .property-list {
+        padding: 10px;
+    }
+
+    /* Tax calculator */
+    .tax-calculator-form {
+        padding: 15px;
+    }
+
+    /* Reports page */
+    .report-filters {
+        flex-direction: column;
+    }
+
+    .report-filters .form-group {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   24. UTILITY RESPONSIVE CLASSES
+   ============================================================ */
+
+/* Hide on mobile */
+@media (max-width: 767.98px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+/* Show only on mobile */
+.show-mobile {
+    display: none !important;
+}
+
+@media (max-width: 767.98px) {
+    .show-mobile {
+        display: block !important;
+    }
+}
+
+/* Mobile text sizes */
+@media (max-width: 767.98px) {
+    .mobile-text-sm {
+        font-size: 0.875rem !important;
+    }
+
+    .mobile-text-xs {
+        font-size: 0.75rem !important;
+    }
+}
+
+/* Mobile padding utilities */
+@media (max-width: 767.98px) {
+    .mobile-p-1 { padding: 0.25rem !important; }
+    .mobile-p-2 { padding: 0.5rem !important; }
+    .mobile-p-3 { padding: 1rem !important; }
+    
+    .mobile-px-1 { padding-left: 0.25rem !important; padding-right: 0.25rem !important; }
+    .mobile-px-2 { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+    
+    .mobile-py-1 { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
+    .mobile-py-2 { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+}
+
+/* Mobile margin utilities */
+@media (max-width: 767.98px) {
+    .mobile-m-1 { margin: 0.25rem !important; }
+    .mobile-m-2 { margin: 0.5rem !important; }
+    .mobile-m-3 { margin: 1rem !important; }
+    
+    .mobile-mx-1 { margin-left: 0.25rem !important; margin-right: 0.25rem !important; }
+    .mobile-mx-2 { margin-left: 0.5rem !important; margin-right: 0.5rem !important; }
+    
+    .mobile-my-1 { margin-top: 0.25rem !important; margin-bottom: 0.25rem !important; }
+    .mobile-my-2 { margin-top: 0.5rem !important; margin-bottom: 0.5rem !important; }
+}
+
+/* ============================================================
+   25. RESPONSIVE TOUCH IMPROVEMENTS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Increase touch target sizes */
+    .btn,
+    .nav-link,
+    .dropdown-item,
+    .page-link,
+    .close {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Better spacing for touch */
+    .btn-group .btn,
+    .nav-tabs .nav-link,
+    .nav-pills .nav-link {
+        margin: 3px;
+    }
+
+    /* Prevent text selection on buttons */
+    .btn,
+    .nav-link {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+
+    /* Smooth scrolling on mobile */
+    html {
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* ============================================================
+   26. PRINT STYLES (Mobile devices can print too)
+   ============================================================ */
+
+@media print {
+    /* Hide non-essential elements */
+    .main-sidebar,
+    .main-header,
+    .breadcrumb,
+    .btn,
+    .card-header .btn,
+    .no-print {
+        display: none !important;
+    }
+
+    /* Full width for print */
+    .content-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Remove backgrounds */
+    body,
+    .card,
+    .small-box {
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Page breaks */
+    .card {
+        page-break-inside: avoid;
+    }
+}
+
+/* ============================================================
+   27. LANDSCAPE ORIENTATION OPTIMIZATIONS
+   ============================================================ */
+
+@media (max-width: 991.98px) and (orientation: landscape) {
+    /* Optimize for landscape mobile view */
+    .content-wrapper {
+        padding: 5px !important;
+    }
+
+    .card {
+        margin-bottom: 10px;
+    }
+
+    /* Shorter sections in landscape */
+    .section {
+        padding: 20px 0;
+    }
+
+    /* Sidebar narrower in landscape */
+    .main-sidebar {
+        width: 200px !important;
+    }
+}
+
+/* ============================================================
+   28. HIGH DPI / RETINA DISPLAY OPTIMIZATIONS
+   ============================================================ */
+
+@media (-webkit-min-device-pixel-ratio: 2),
+       (min-resolution: 192dpi) {
+    /* Sharper borders on high DPI */
+    .card,
+    .btn,
+    .form-control,
+    .table {
+        border-width: 0.5px;
+    }
+
+    /* Better quality images */
+    img {
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* ============================================================
+   29. RESPONSIVE PERFORMANCE OPTIMIZATIONS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Reduce animations on mobile for better performance */
+    * {
+        animation-duration: 0.3s !important;
+        transition-duration: 0.2s !important;
+    }
+
+    /* Disable expensive effects on mobile */
+    .no-mobile-animation {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Optimize scrolling performance */
+    .content-wrapper,
+    .card-body {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}
+
+/* ============================================================
+   30. ACCESSIBILITY ON MOBILE
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+    /* Ensure sufficient contrast */
+    .btn-primary,
+    .btn-success,
+    .btn-danger,
+    .btn-warning {
+        font-weight: 600;
+    }
+
+    /* Focus states more visible */
+    .form-control:focus,
+    .btn:focus {
+        outline: 2px solid #007bff;
+        outline-offset: 2px;
+    }
+
+    /* Better label association */
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+}
+
+/* ============================================================
+   END OF RESPONSIVE STYLES
+   ============================================================ */
+

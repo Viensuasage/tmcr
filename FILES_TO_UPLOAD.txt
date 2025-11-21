@@ -1,0 +1,39 @@
+TAX DECLARATION MODULE - FILES TO UPLOAD TO FIZELLA HOSTING
+================================================================
+
+MAIN TAX DECLARATION FILES:
+===========================
+tax_declaration_management.php
+generate_tax_declaration.php
+print_tax_declaration.php
+manage_tax_declarations.php
+official_tax_declaration.php
+
+UPDATED CONFIGURATION FILES:
+============================
+includes/sidebar.php (updated with Tax Declaration section)
+includes/role_access.php (updated with tax declaration permissions)
+
+SETUP AND DEBUG FILES:
+======================
+setup_tax_declaration_online.php
+debug_sidebar_tax.php
+test_tax_sidebar.php
+
+TOTAL FILES TO UPLOAD: 8 files
+==============================
+
+UPLOAD INSTRUCTIONS:
+===================
+1. Upload all 8 files to your Fizella hosting
+2. Make sure to maintain the folder structure (includes/ folder)
+3. Run setup_tax_declaration_online.php first to create database tables
+4. Then run debug_sidebar_tax.php to check if everything is working
+5. Finally test with test_tax_sidebar.php
+
+IMPORTANT NOTES:
+===============
+- These files are the complete Tax Declaration module
+- The setup script will create the required database tables
+- The debug script will help identify any issues
+- All files are ready to upload as-is

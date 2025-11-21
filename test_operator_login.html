@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Login Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .test-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .test-card h2 {
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .test-step {
+            background: #f8f9fa;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .test-step h4 {
+            color: #4CAF50;
+            margin: 0 0 10px 0;
+        }
+        .test-step p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .btn {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h2><i class="fas fa-user-cog"></i> Operator Login System Test</h2>
+        <p>This page helps you test the new operator login system implementation.</p>
+    </div>
+
+    <div class="test-card">
+        <h3>Test Steps:</h3>
+        
+        <div class="test-step">
+            <h4>Step 1: Create an Operator Account</h4>
+            <p>First, you need to create an operator account using the user management system:</p>
+            <ol>
+                <li>Login as Super Administrator</li>
+                <li>Go to User Management</li>
+                <li>Add a new user with role "Operator"</li>
+                <li>Note down the username and password</li>
+            </ol>
+            <a href="user_management.php" class="btn">Go to User Management</a>
+        </div>
+
+        <div class="test-step">
+            <h4>Step 2: Test Operator Login</h4>
+            <p>Use the operator credentials to login:</p>
+            <ol>
+                <li>Go to the login page</li>
+                <li>Enter the operator username and password</li>
+                <li>You should be redirected to the operator dashboard</li>
+            </ol>
+            <a href="login.php" class="btn">Go to Login Page</a>
+        </div>
+
+        <div class="test-step">
+            <h4>Step 3: Verify Operator Dashboard</h4>
+            <p>After successful login, verify that:</p>
+            <ul>
+                <li>You see the personalized operator dashboard</li>
+                <li>The sidebar shows only operator-accessible modules</li>
+                <li>The color scheme is green (operator theme)</li>
+                <li>You can access data entry and view modules</li>
+                <li>You cannot access admin-only features</li>
+            </ul>
+            <a href="operator_dashboard.php" class="btn">Go to Operator Dashboard</a>
+        </div>
+
+        <div class="test-step">
+            <h4>Step 4: Test Module Access</h4>
+            <p>Test that operators can access these modules:</p>
+            <div class="code-block">
+                ✅ Data Entry Modules:
+                - Add Owner
+                - Add Property  
+                - Add Assessment
+
+                ✅ View Modules:
+                - View Owners
+                - View Properties
+                - View Assessments
+                - Classifications
+                - Assessment Levels
+
+                ❌ Restricted Modules:
+                - User Management
+                - System Settings
+                - Tax Rate Settings
+                - Compute Tax
+                - Transactions
+            </div>
+        </div>
+    </div>
+
+    <div class="test-card">
+        <h3>System Features Implemented:</h3>
+        
+        <div class="success">
+            <h4>✅ Login System</h4>
+            <ul>
+                <li>Updated login.php to check admin table first</li>
+                <li>Fallback to users table for backward compatibility</li>
+                <li>Role-based redirection (superadmin → dashboard.php, operator → operator_dashboard.php)</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <h4>✅ Operator Dashboard</h4>
+            <ul>
+                <li>Personalized welcome banner with operator name</li>
+                <li>Operator-specific statistics (properties, assessments, owners)</li>
+                <li>Quick action buttons for common tasks</li>
+                <li>Recent assessments display</li>
+                <li>Daily tasks checklist</li>
+                <li>System status monitoring</li>
+                <li>Green color scheme for operator identity</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <h4>✅ Access Control</h4>
+            <ul>
+                <li>Operator-specific sidebar (includes/operator_sidebar.php)</li>
+                <li>Limited module access based on role</li>
+                <li>Role verification on dashboard access</li>
+                <li>Proper session management</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <h4>✅ User Management Integration</h4>
+            <ul>
+                <li>Updated role display to show "Operator" correctly</li>
+                <li>Added operator role to getRoleDisplayName function</li>
+                <li>Password visibility toggle for user management</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-card">
+        <h3>Quick Links:</h3>
+        <a href="login.php" class="btn">Login Page</a>
+        <a href="user_management.php" class="btn">User Management</a>
+        <a href="operator_dashboard.php" class="btn">Operator Dashboard</a>
+        <a href="dashboard.php" class="btn btn-secondary">Admin Dashboard</a>
+        <a href="index.php" class="btn btn-secondary">Home Page</a>
+    </div>
+
+    <div class="warning">
+        <h4>⚠️ Important Notes:</h4>
+        <ul>
+            <li>Make sure you have created an operator account before testing</li>
+            <li>The operator role should be stored as "operator" in the database</li>
+            <li>Operators have limited access compared to super administrators</li>
+            <li>All operator-specific features are focused on data entry and viewing</li>
+        </ul>
+    </div>
+</body>
+</html>

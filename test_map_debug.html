@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Map Properties Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        .warning { color: orange; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>🐛 Map Properties Debug Tool</h1>
+    
+    <div class="debug-section">
+        <h2>Step 1: Test API Endpoint</h2>
+        <button onclick="testAPI()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">Test get_registered_properties.php</button>
+        <div id="apiResult"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Step 2: Test Debug Endpoint</h2>
+        <button onclick="testDebugAPI()" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;">Test debug_map_properties.php</button>
+        <div id="debugResult"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Step 3: Property Analysis</h2>
+        <div id="analysisResult"></div>
+    </div>
+
+    <script>
+        function testAPI() {
+            document.getElementById('apiResult').innerHTML = '<p>Loading...</p>';
+            
+            fetch('get_registered_properties.php')
+                .then(response => response.json())
+                .then(data => {
+                    let html = '<h3>API Response:</h3>';
+                    html += '<p><strong>Success:</strong> ' + (data.success ? 'Yes' : 'No') + '</p>';
+                    html += '<p><strong>Count:</strong> ' + (data.count || 0) + '</p>';
+                    html += '<p><strong>Message:</strong> ' + (data.message || 'No message') + '</p>';
+                    
+                    if (data.properties && data.properties.length > 0) {
+                        html += '<h4>Properties Found:</h4>';
+                        html += '<table><tr><th>PIN</th><th>Type</th><th>Owner</th><th>Coordinates</th><th>Has Boundaries</th></tr>';
+                        data.properties.forEach(prop => {
+                            html += '<tr>';
+                            html += '<td>' + (prop.pin || 'N/A') + '</td>';
+                            html += '<td>' + (prop.kind_of_property || 'N/A') + '</td>';
+                            html += '<td>' + (prop.owner_name || 'N/A') + '</td>';
+                            html += '<td>' + (prop.latitude || 'N/A') + ', ' + (prop.longitude || 'N/A') + '</td>';
+                            html += '<td>' + (prop.lot_boundaries ? 'Yes' : 'No') + '</td>';
+                            html += '</tr>';
+                        });
+                        html += '</table>';
+                    } else {
+                        html += '<p class="warning">⚠️ No properties found!</p>';
+                    }
+                    
+                    html += '<h4>Raw Response:</h4>';
+                    html += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                    
+                    document.getElementById('apiResult').innerHTML = html;
+                })
+                .catch(error => {
+                    document.getElementById('apiResult').innerHTML = '<p class="error">Error: ' + error.message + '</p>';
+                });
+        }
+        
+        function testDebugAPI() {
+            document.getElementById('debugResult').innerHTML = '<p>Loading...</p>';
+            
+            fetch('debug_map_properties.php')
+                .then(response => response.json())
+                .then(data => {
+                    let html = '<h3>Debug API Response:</h3>';
+                    html += '<p><strong>Success:</strong> ' + (data.success ? 'Yes' : 'No') + '</p>';
+                    html += '<p><strong>Count:</strong> ' + (data.count || 0) + '</p>';
+                    html += '<p><strong>Sources:</strong> ' + JSON.stringify(data.sources || {}) + '</p>';
+                    
+                    if (data.debug_info && data.debug_info.length > 0) {
+                        html += '<h4>Property Debug Info:</h4>';
+                        html += '<table><tr><th>PIN</th><th>Source</th><th>Has Coordinates</th><th>Coordinates</th><th>Has Boundaries</th><th>Has Reference Point</th><th>Type</th><th>Owner</th></tr>';
+                        data.debug_info.forEach(info => {
+                            html += '<tr>';
+                            html += '<td>' + (info.pin || 'N/A') + '</td>';
+                            html += '<td>' + (info.source || 'N/A') + '</td>';
+                            html += '<td>' + (info.has_coordinates ? 'Yes' : 'No') + '</td>';
+                            html += '<td>' + (info.coordinates || 'N/A') + '</td>';
+                            html += '<td>' + (info.has_lot_boundaries ? 'Yes' : 'No') + '</td>';
+                            html += '<td>' + (info.has_reference_point ? 'Yes' : 'No') + '</td>';
+                            html += '<td>' + (info.kind_of_property || 'N/A') + '</td>';
+                            html += '<td>' + (info.owner_name || 'N/A') + '</td>';
+                            html += '</tr>';
+                        });
+                        html += '</table>';
+                    }
+                    
+                    html += '<h4>Raw Debug Response:</h4>';
+                    html += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                    
+                    document.getElementById('debugResult').innerHTML = html;
+                    
+                    // Analyze the results
+                    analyzeResults(data);
+                })
+                .catch(error => {
+                    document.getElementById('debugResult').innerHTML = '<p class="error">Error: ' + error.message + '</p>';
+                });
+        }
+        
+        function analyzeResults(data) {
+            let html = '<h3>Analysis Results:</h3>';
+            
+            if (!data.success) {
+                html += '<p class="error">❌ API call failed: ' + (data.message || 'Unknown error') + '</p>';
+            } else if (data.count === 0) {
+                html += '<p class="warning">⚠️ No properties found. Check:</p>';
+                html += '<ul>';
+                html += '<li>Are there any approved registrations in pending_registrations?</li>';
+                html += '<li>Are there any properties in the property table?</li>';
+                html += '<li>Do you have proper session access?</li>';
+                html += '</ul>';
+            } else {
+                html += '<p class="success">✅ Found ' + data.count + ' properties</p>';
+                
+                if (data.debug_info) {
+                    let withCoords = 0;
+                    let withBoundaries = 0;
+                    let withRefPoint = 0;
+                    
+                    data.debug_info.forEach(info => {
+                        if (info.has_coordinates) withCoords++;
+                        if (info.has_lot_boundaries) withBoundaries++;
+                        if (info.has_reference_point) withRefPoint++;
+                    });
+                    
+                    html += '<ul>';
+                    html += '<li><strong>Properties with coordinates:</strong> ' + withCoords + ' / ' + data.count + '</li>';
+                    html += '<li><strong>Properties with boundaries:</strong> ' + withBoundaries + ' / ' + data.count + '</li>';
+                    html += '<li><strong>Properties with reference points:</strong> ' + withRefPoint + ' / ' + data.count + '</li>';
+                    html += '</ul>';
+                    
+                    if (withCoords === 0) {
+                        html += '<p class="warning">⚠️ No properties have coordinates! They will show at default location (Bago City center).</p>';
+                    }
+                    
+                    if (withBoundaries === 0) {
+                        html += '<p class="warning">⚠️ No properties have boundary data! Only markers will be shown.</p>';
+                    }
+                }
+            }
+            
+            document.getElementById('analysisResult').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,515 @@
+================================================================================
+        SAMPLE DATA FOR LAND REGISTRATION FORM
+================================================================================
+
+Copy and paste these values into the land registration form at:
+http://localhost/capstone1/land_registration.php
+
+================================================================================
+EXAMPLE 1: RESIDENTIAL PROPERTY - POBLACION
+================================================================================
+
+PROPERTY OWNER INFORMATION:
+---------------------------
+First Name:             Maria
+Middle Name:            Santos
+Last Name:              Reyes
+Address:                123 Rizal Street, Bago City, Negros Occidental
+TIN:                    123-456-789-000
+Telephone:              (034) 461-2345
+Contact Number:         09171234567
+Email:                  maria.reyes@gmail.com
+
+
+PROPERTY LOCATION:
+------------------
+Region:                 Region VI (Western Visayas)
+Province:               Negros Occidental
+City/Municipality:      Bago City
+Barangay:               POBLACION
+Street Address:         123 Rizal Street
+Latitude:               10.53633
+Longitude:              122.83119
+
+
+PROPERTY IDENTIFICATION:
+------------------------
+Property Type:          Land
+Classification:         Residential
+PIN:                    144-01-0001-23-456
+                        (or leave blank for auto-generation)
+Lot Number:             LOT 10 BLOCK 5
+Title Number:           T-12345
+Tax Declaration No:     2025-0001-001
+Survey Number:          (leave blank or: Csd-06-001234)
+
+
+PROPERTY DETAILS:
+-----------------
+Area (sq.m):            250.00
+Actual Use:             Residential House
+Market Value:           (leave blank or: 2500000.00)
+Unit Value:             10000.00
+
+
+PROPERTY BOUNDARIES:
+--------------------
+North:                  Lot 11 (Juan dela Cruz)
+East:                   Rizal Street
+South:                  Lot 9 (Pedro Santos)
+West:                   Poblacion Creek
+
+
+REMARKS/NOTES:
+--------------
+Property has existing residential house, clean title, 
+no pending cases, ready for tax declaration
+
+
+CO-OWNERS: (Optional - Click "Add Co-Owner" button)
+--------------------------------------------------
+CO-OWNER 1:
+First Name:             Jose
+Middle Name:            Santos
+Last Name:              Reyes
+Contact:                09181234567
+Address:                Same as above
+
+
+================================================================================
+EXAMPLE 2: AGRICULTURAL LAND - BARANGAY BAGROY
+================================================================================
+
+PROPERTY OWNER INFORMATION:
+---------------------------
+First Name:             Juan
+Middle Name:            dela
+Last Name:              Cruz
+Address:                Purok 1, Bagroy, Bago City, Negros Occidental
+TIN:                    234-567-890-000
+Telephone:              
+Contact Number:         09281234567
+Email:                  juan.delacruz@yahoo.com
+
+
+PROPERTY LOCATION:
+------------------
+Region:                 Region VI (Western Visayas)
+Province:               Negros Occidental
+City/Municipality:      Bago City
+Barangay:               BAGROY
+Street Address:         Purok 1, Interior
+Latitude:               10.47723
+Longitude:              122.87849
+
+
+PROPERTY IDENTIFICATION:
+------------------------
+Property Type:          Land
+Classification:         Agricultural
+PIN:                    144-01-0006-45-678
+Lot Number:             LOT 2500
+Title Number:           T-45678
+Tax Declaration No:     2025-0006-002
+Survey Number:          
+
+
+PROPERTY DETAILS:
+-----------------
+Area (sq.m):            5000.00
+Actual Use:             Rice Field
+Market Value:           
+Unit Value:             500.00
+
+
+PROPERTY BOUNDARIES:
+--------------------
+North:                  Road
+East:                   Irrigation Canal
+South:                  Pedro Garcia Property
+West:                   River
+
+
+REMARKS/NOTES:
+--------------
+Agricultural land with irrigation access, suitable for rice production
+
+
+================================================================================
+EXAMPLE 3: COMMERCIAL PROPERTY - LAG-ASAN
+================================================================================
+
+PROPERTY OWNER INFORMATION:
+---------------------------
+First Name:             Pedro
+Middle Name:            Martinez
+Last Name:              Santos
+Address:                456 National Highway, Lag-asan, Bago City
+TIN:                    345-678-901-000
+Telephone:              (034) 461-5678
+Contact Number:         09191234567
+Email:                  pedro.santos@business.com
+
+
+PROPERTY LOCATION:
+------------------
+Region:                 Region VI (Western Visayas)
+Province:               Negros Occidental
+City/Municipality:      Bago City
+Barangay:               LAG-ASAN
+Street Address:         456 National Highway
+Latitude:               10.51967
+Longitude:              122.84563
+
+
+PROPERTY IDENTIFICATION:
+------------------------
+Property Type:          Land
+Classification:         Commercial
+PIN:                    144-01-0014-56-789
+Lot Number:             LOT 100 BLOCK 2
+Title Number:           T-67890
+Tax Declaration No:     2025-0014-003
+Survey Number:          
+
+
+PROPERTY DETAILS:
+-----------------
+Area (sq.m):            800.00
+Actual Use:             Store/Commercial Building
+Market Value:           
+Unit Value:             15000.00
+
+
+PROPERTY BOUNDARIES:
+--------------------
+North:                  National Highway
+East:                   Adjacent Commercial Lot
+South:                  Residential Property
+West:                   Barangay Road
+
+
+REMARKS/NOTES:
+--------------
+Prime commercial location along national highway, 
+currently occupied by retail store
+
+
+CO-OWNERS: (2 Co-owners)
+-------------------------
+CO-OWNER 1:
+First Name:             Ana
+Middle Name:            Martinez
+Last Name:              Santos
+Contact:                09201234567
+Address:                Same as above
+
+CO-OWNER 2:
+First Name:             Luis
+Middle Name:            Martinez
+Last Name:              Santos
+Contact:                09211234567
+Address:                Same as above
+
+
+================================================================================
+EXAMPLE 4: SMALL RESIDENTIAL LOT - SAMPNIT
+================================================================================
+
+PROPERTY OWNER INFORMATION:
+---------------------------
+First Name:             Rosa
+Middle Name:            
+Last Name:              Garcia
+Address:                789 Purok 3, Sampnit, Bago City
+TIN:                    456-789-012-000
+Telephone:              
+Contact Number:         09301234567
+Email:                  rosa.garcia@email.com
+
+
+PROPERTY LOCATION:
+------------------
+Region:                 Region VI (Western Visayas)
+Province:               Negros Occidental
+City/Municipality:      Bago City
+Barangay:               SAMPNIT
+Street Address:         789 Purok 3
+Latitude:               10.53848
+Longitude:              122.85661
+
+
+PROPERTY IDENTIFICATION:
+------------------------
+Property Type:          Land
+Classification:         Residential
+PIN:                    144-01-0022-67-890
+Lot Number:             LOT 50
+Title Number:           T-89012
+Tax Declaration No:     2025-0022-004
+Survey Number:          
+
+
+PROPERTY DETAILS:
+-----------------
+Area (sq.m):            120.00
+Actual Use:             Residential
+Market Value:           
+Unit Value:             8000.00
+
+
+PROPERTY BOUNDARIES:
+--------------------
+North:                  Neighbor's House (Garcia)
+East:                   Road
+South:                  Lot 51
+West:                   Vacant Lot
+
+
+REMARKS/NOTES:
+--------------
+Small residential lot with good access to road
+
+
+================================================================================
+EXAMPLE 5: LARGE AGRICULTURAL LAND - DULAO
+================================================================================
+
+PROPERTY OWNER INFORMATION:
+---------------------------
+First Name:             Roberto
+Middle Name:            Luna
+Last Name:              Fernandez
+Address:                Sitio Malayo, Dulao, Bago City, Negros Occidental
+TIN:                    567-890-123-000
+Telephone:              
+Contact Number:         09321234567
+Email:                  roberto.fernandez@farm.com
+
+
+PROPERTY LOCATION:
+------------------
+Region:                 Region VI (Western Visayas)
+Province:               Negros Occidental
+City/Municipality:      Bago City
+Barangay:               DULAO
+Street Address:         Sitio Malayo
+Latitude:               10.55787
+Longitude:              122.96048
+
+
+PROPERTY IDENTIFICATION:
+------------------------
+Property Type:          Land
+Classification:         Agricultural
+PIN:                    144-01-0012-78-901
+Lot Number:             LOT 3000
+Title Number:           T-23456
+Tax Declaration No:     2025-0012-005
+Survey Number:          
+
+
+PROPERTY DETAILS:
+-----------------
+Area (sq.m):            15000.00
+Actual Use:             Sugarcane Plantation
+Market Value:           
+Unit Value:             600.00
+
+
+PROPERTY BOUNDARIES:
+--------------------
+North:                  Mountain Range
+East:                   Provincial Road
+South:                  River
+West:                   Adjacent Farm
+
+
+REMARKS/NOTES:
+--------------
+Large agricultural property suitable for sugarcane farming, 
+with access to irrigation
+
+
+================================================================================
+QUICK COPY-PASTE SETS (Most Common Fields Only)
+================================================================================
+
+SET A: SIMPLE RESIDENTIAL
+-------------------------
+First Name:         Ana
+Last Name:          Lopez
+Address:            456 Main St, Poblacion, Bago City
+Contact:            09171112222
+Barangay:           POBLACION
+Property Type:      Land
+Classification:     Residential
+Lot Number:         LOT 15
+Title Number:       T-11111
+TDN:                2025-0001-100
+Area:               200.00
+Actual Use:         Residential
+
+
+SET B: SIMPLE AGRICULTURAL
+--------------------------
+First Name:         Carlos
+Last Name:          Diaz
+Address:            Purok 2, Bagroy, Bago City
+Contact:            09182223333
+Barangay:           BAGROY
+Property Type:      Land
+Classification:     Agricultural
+Lot Number:         LOT 1500
+Title Number:       T-22222
+TDN:                2025-0006-200
+Area:               3000.00
+Actual Use:         Farmland
+
+
+SET C: SIMPLE COMMERCIAL
+------------------------
+First Name:         Elena
+Last Name:          Ramos
+Address:            789 Highway, Lag-asan, Bago City
+Contact:            09193334444
+Barangay:           LAG-ASAN
+Property Type:      Land
+Classification:     Commercial
+Lot Number:         LOT 50 BLOCK 1
+Title Number:       T-33333
+TDN:                2025-0014-300
+Area:               500.00
+Actual Use:         Store
+
+
+================================================================================
+BARANGAY OPTIONS (Available in Bago City)
+================================================================================
+
+District 1:
+-----------
+POBLACION (0001)
+BAGROY (0006)
+BALINGASAG (0007)
+BUSAY (0009)
+CALUMANGAN (0010)
+CARIDAD (0011)
+DULAO (0012)
+LAG-ASAN (0014)
+MALINGIN (0018)
+NAPOLES (0019)
+PACOL (0020)
+SAGASA (0021)
+SAMPNIT (0022)
+TABUNAN (0023)
+TALOC (0024)
+
+District 2:
+-----------
+ABUANAN (0002)
+ALIANZA (0003)
+ATIPULUAN (0004)
+BACONG-MONTILLA (0005)
+BINUBUHAN (0008)
+ILIJAN (0013)
+MA-AO BO (0015)
+DON JORGE L. ARANETA (0016)
+MAILUM (0017)
+
+
+================================================================================
+PROPERTY CLASSIFICATION OPTIONS:
+================================================================================
+
+For Land:
+---------
+- Residential
+- Agricultural
+- Commercial
+- Industrial
+- Mineral
+- Timber Land
+
+For Building:
+-------------
+- Residential
+- Agricultural
+- Commercial/Industrial
+
+For Machinery:
+--------------
+- Agricultural
+- Residential
+- Commercial
+- Special
+
+
+================================================================================
+TIPS FOR FILLING THE FORM:
+================================================================================
+
+1. PIN (Property Identification Number):
+   - Format: 144-01-XXXX-XX-XXX
+   - Can be auto-generated - leave blank if unsure
+
+2. TDN (Tax Declaration Number):
+   - Format: YYYY-BBBB-NNN
+   - Example: 2025-0001-001
+
+3. Area:
+   - Enter in square meters (sq.m)
+   - Use decimal for precision (e.g., 250.50)
+
+4. Coordinates:
+   - Latitude: ~10.5 for Bago City
+   - Longitude: ~122.8 for Bago City
+   - Can be obtained from Google Maps
+
+5. Boundaries:
+   - Be specific (neighbor names, roads, landmarks)
+   - Use cardinal directions (North, East, South, West)
+
+6. Co-owners:
+   - Click "Add Co-Owner" button
+   - Fill in each co-owner's information
+   - Can add multiple co-owners
+
+
+================================================================================
+TESTING THE FORM:
+================================================================================
+
+STEP 1: Open the form
+       → http://localhost/capstone1/land_registration.php
+
+STEP 2: Copy data from EXAMPLE 1 above
+
+STEP 3: Paste into corresponding fields
+
+STEP 4: Wait 30 seconds (form auto-saves)
+
+STEP 5: Refresh page to test persistence
+
+STEP 6: Submit the form
+
+STEP 7: Check success message
+
+STEP 8: Verify in database:
+       → SELECT * FROM pending_registrations ORDER BY id DESC LIMIT 1;
+
+
+================================================================================
+END OF SAMPLE DATA
+================================================================================
+
+Choose any example above and copy the values into your land registration form!
+
+Last Updated: October 9, 2025
+
+
+
+
+
+
+

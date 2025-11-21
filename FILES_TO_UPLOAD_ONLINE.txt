@@ -1,0 +1,249 @@
+================================================================
+FILES TO UPLOAD TO YOUR ONLINE SERVER
+================================================================
+
+ESSENTIAL FILES FOR ONLINE DEPLOYMENT:
+======================================
+
+1. CORE APPLICATION FILES (PHP):
+   -----------------------------
+   ✓ index.php (Main entry point)
+   ✓ db_connect.php (Database configuration - IMPORTANT: Update credentials!)
+   ✓ login.php
+   ✓ logout.php
+   ✓ dashboard.php
+   ✓ navbar.php
+   ✓ footer.php
+   
+   Owner Module:
+   ✓ owner_signup.php
+   ✓ owner_login.php
+   ✓ owner_dashboard.php
+   ✓ forgot_password_owner.php
+   ✓ owner_auth.php
+   
+   Land Registration:
+   ✓ land_registration.php
+   ✓ building_registration.php
+   ✓ machinery_registration.php
+   ✓ client_registration.php
+   
+   Property Management:
+   ✓ add_property.php
+   ✓ edit_property.php
+   ✓ manage_property.php
+   ✓ get_properties.php
+   ✓ get_property_details.php
+   ✓ get_owner_properties.php
+   
+   Assessment & Tax:
+   ✓ assessment_management.php
+   ✓ assessment_levels.php
+   ✓ generate_tax_declaration.php
+   ✓ manage_tax_declarations.php
+   ✓ official_tax_declaration.php
+   ✓ get_tax_declaration_data.php
+   ✓ get_tax_rate.php
+   ✓ get_assessment_level.php
+   
+   GIS/Mapping:
+   ✓ gis_map.php
+   ✓ map_view.php
+   ✓ get_registered_properties.php
+   
+   Admin:
+   ✓ admin_management.php
+   ✓ admin_profile.php
+   ✓ operator_dashboard.php
+   ✓ computer_operator_profile.php
+   
+   Classification:
+   ✓ classification_management.php
+   ✓ get_classifications.php
+   
+   Utilities:
+   ✓ get_barangays.php
+   ✓ get_locations.php
+   ✓ generate_pin.php
+   ✓ get_next_pin.php
+   ✓ generate_tdn_with_barangay.php
+   ✓ generate_report.php
+
+2. OCR FOLDER (IMPORTANT FOR ID VALIDATION):
+   ------------------------------------------
+   ✓ ocr/process_id.php (Main OCR processor)
+   ✓ ocr/enhanced_ocr_processor.php (Enhanced OCR with Tesseract fallback)
+   ✓ ocr/alternative_ocr_processor.php (Fallback for restricted servers)
+   
+   OCR Plugins (Optional - only if using Tesseract):
+   ✓ ocr/plugins/ (Upload entire plugins folder if needed)
+
+3. JAVASCRIPT FILES:
+   -----------------
+   ✓ js/ph-address-selector.js (Philippine address selector)
+   ✓ js/ph-address-selector-original.js (Backup)
+   ✓ js/realtime_updates.js (If using real-time features)
+   ✓ js/websocket_client.js (If using WebSocket)
+
+4. CONFIGURATION FILES:
+   --------------------
+   ✓ config/sendgrid_config.php (If using SendGrid for email)
+   ✓ email_config.json (Email configuration)
+   ✓ email_config_alternative.json (Alternative email config)
+   ✓ composer.json (If using Composer dependencies)
+   ✓ composer.lock (If using Composer)
+
+5. ASSETS/CSS/IMAGES:
+   ------------------
+   ✓ dist/ (Upload entire dist folder - contains CSS, images, etc.)
+   ✓ includes/ (If you have an includes folder with shared files)
+   ✓ emails/ (Email templates if any)
+   
+   Important images:
+   ✓ dist/img/office.png (Background image)
+
+6. DATABASE FILES:
+   ---------------
+   ✓ admin_system (1).sql (Main database structure)
+   ✓ create_property_table.sql
+   ✓ create_classification_table.sql
+   ✓ create_coowners_table.sql
+   ✓ create_coownership_tables.sql
+   ✓ create_revision_history_table.sql
+   ✓ create_historical_growth_rates_table.sql
+   ✓ create_owner_notifications_table.sql
+   ✓ add_password_reset_tokens.sql
+
+7. FOLDERS TO CREATE ON SERVER:
+   -----------------------------
+   ✓ ocr/uploads/ (For temporary ID image storage - make writable!)
+   ✓ ocr/logs/ (For OCR error logs - make writable!)
+   ✓ uploads/ (For property images/uploads - make writable!)
+   
+   Set permissions to 755 for folders, 644 for files
+   Uploads folders need 777 or at least write permissions for PHP
+
+FILES TO SKIP (NOT NEEDED ONLINE):
+==================================
+✗ All debug_*.php files
+✗ All check_*.php files
+✗ All fix_*.php files
+✗ All test_*.php files
+✗ All .bat files (Windows batch files)
+✗ All .backup files
+✗ All .md documentation files (optional - can upload if needed)
+✗ composer files (only if not using Composer on server)
+✗ flask_app/ (Only if not using Flask)
+✗ examples/ (Development examples)
+✗ logs/ (Development logs - create fresh on server)
+
+IMPORTANT CONFIGURATION CHANGES:
+================================
+
+1. db_connect.php:
+   - Update database host, username, password, database name
+   - Use your hosting provider's database credentials
+
+2. PHP Settings to Check on Server:
+   - upload_max_filesize = 10M (or higher)
+   - post_max_size = 10M (or higher)
+   - memory_limit = 256M (or higher)
+   - max_execution_time = 120 (for OCR processing)
+   - file_uploads = On
+   - allow_url_fopen = On (for OCR.space API)
+
+3. Folder Permissions:
+   - ocr/uploads/ = 777 or 755 with PHP write access
+   - ocr/logs/ = 777 or 755 with PHP write access
+   - uploads/ = 777 or 755 with PHP write access
+
+4. Required PHP Extensions:
+   - curl (for OCR.space API)
+   - gd or imagick (for image processing)
+   - pdo_mysql (for database)
+   - json (usually built-in)
+   - mbstring (for text processing)
+
+5. Optional but Recommended:
+   - shell_exec enabled (for Tesseract OCR - many hosts disable this)
+   - If disabled, OCR will use OCR.space API as fallback
+
+UPLOAD STRUCTURE:
+=================
+Your online server should have this structure:
+
+/public_html/ (or your web root)
+├── index.php
+├── db_connect.php (UPDATE CREDENTIALS!)
+├── owner_signup.php
+├── owner_login.php
+├── land_registration.php
+├── ... (all other PHP files)
+├── js/
+│   ├── ph-address-selector.js
+│   └── ...
+├── ocr/
+│   ├── process_id.php
+│   ├── enhanced_ocr_processor.php
+│   ├── alternative_ocr_processor.php
+│   ├── uploads/ (create folder, set permissions)
+│   └── logs/ (create folder, set permissions)
+├── config/
+│   ├── sendgrid_config.php
+│   └── ...
+├── dist/
+│   ├── img/
+│   └── ...
+└── uploads/ (create folder, set permissions)
+
+STEP-BY-STEP UPLOAD PROCESS:
+============================
+
+1. First, upload db_connect.php and update database credentials
+
+2. Upload all core PHP files (from section 1 above)
+
+3. Upload the ocr/ folder with process_id.php
+
+4. Upload js/ folder
+
+5. Upload config/ folder
+
+6. Upload dist/ folder (assets, images, CSS)
+
+7. Create and set permissions for:
+   - ocr/uploads/ (writable)
+   - ocr/logs/ (writable)
+   - uploads/ (writable)
+
+8. Import database SQL files using phpMyAdmin or command line
+
+9. Test the application:
+   - Visit index.php
+   - Try owner signup
+   - Test OCR ID validation
+
+10. Check error logs if anything doesn't work
+
+TESTING CHECKLIST:
+==================
+□ Database connection works
+□ Owner signup page loads
+□ ID upload works (OCR folder is writable)
+□ OCR validation works (check OCR.space API if shell_exec disabled)
+□ Property registration works
+□ Images upload successfully
+□ Email sending works (if configured)
+
+TROUBLESHOOTING:
+================
+- If OCR fails: Check ocr/logs/ for error messages
+- If uploads fail: Check folder permissions (must be writable)
+- If database errors: Double-check db_connect.php credentials
+- If 404 errors: Check .htaccess or server rewrite rules
+- If slow performance: Check PHP memory_limit and max_execution_time
+
+================================================================
+IMPORTANT: Always backup your database before making changes!
+================================================================
+

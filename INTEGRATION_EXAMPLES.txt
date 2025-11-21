@@ -1,0 +1,580 @@
+================================================================================
+    LAND REGISTRATION & LOCATION API - USAGE EXAMPLES
+================================================================================
+
+Date: October 9, 2025
+System: TMCR GIS - Property Assessment System
+
+================================================================================
+EXAMPLE 1: ACCESSING THE LAND REGISTRATION FORM
+================================================================================
+
+URL: http://localhost/capstone1/land_registration.php
+
+HOW IT WORKS:
+-------------
+1. Open the URL in your browser
+2. Fill in the property owner information:
+   - First Name: Juan
+   - Middle Name: dela
+   - Last Name: Cruz
+   - Address: 123 Main Street, Bago City
+   - Contact: 09123456789
+
+3. Fill in property details:
+   - PIN: 144-01-0001-12-345 (Auto-generated)
+   - Lot Number: Lot 10 Block 5
+   - Title Number: T-12345
+   - TDN: 2025-0001-001
+   - Property Type: Land
+   - Classification: Residential
+   - Barangay: POBLACION
+   - Area: 500.00 sq.m
+
+4. Click "Submit Registration"
+
+RESULT:
+-------
+✅ Form data is auto-saved every 30 seconds
+✅ If you refresh the page, your data is restored
+✅ Registration is submitted to pending_registrations table
+✅ Admin receives notification
+
+================================================================================
+EXAMPLE 2: USING THE LOCATION API (GET_LOCATIONS.PHP)
+================================================================================
+
+A. TESTING IN BROWSER:
+----------------------
+URL: http://localhost/capstone1/get_locations.php
+
+EXPECTED RESPONSE:
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "district": "01",
+      "code": "0001",
+      "name": "POBLACION",
+      "latitude": 10.53633,
+      "longitude": 122.83119
+    },
+    {
+      "id": 2,
+      "district": "01",
+      "code": "0006",
+      "name": "BAGROY",
+      "latitude": 10.47723,
+      "longitude": 122.87849
+    }
+  ],
+  "count": 24
+}
+
+
+B. JAVASCRIPT FETCH EXAMPLE:
+-----------------------------
+// Example 1: Simple Fetch
+fetch('get_locations.php')
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      console.log('Locations loaded:', data.count);
+      data.data.forEach(location => {
+        console.log(location.name, location.latitude, location.longitude);
+      });
+    }
+  })
+  .catch(error => console.error('Error:', error));
+
+
+// Example 2: Using Async/Await
+async function loadBarangayLocations() {
+  try {
+    const response = await fetch('get_locations.php');
+    const data = await response.json();
+    
+    if (data.success) {
+      return data.data;
+    } else {
+      console.error('API Error:', data.error);
+      return [];
+    }
+  } catch (error) {
+    console.error('Fetch Error:', error);
+    return [];
+  }
+}
+
+// Usage
+const locations = await loadBarangayLocations();
+console.log('Loaded', locations.length, 'barangays');
+
+
+C. PHP CURL EXAMPLE:
+--------------------
+<?php
+$url = 'http://localhost/capstone1/get_locations.php';
+
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, $url);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+$response = curl_exec($ch);
+curl_close($ch);
+
+$data = json_decode($response, true);
+
+if ($data['success']) {
+    echo "Found {$data['count']} locations:\n";
+    foreach ($data['data'] as $location) {
+        echo "- {$location['name']} ({$location['latitude']}, {$location['longitude']})\n";
+    }
+}
+?>
+
+
+D. JQUERY AJAX EXAMPLE:
+------------------------
+$.ajax({
+  url: 'get_locations.php',
+  method: 'GET',
+  dataType: 'json',
+  success: function(data) {
+    if (data.success) {
+      $('#barangay-select').empty();
+      data.data.forEach(function(location) {
+        $('#barangay-select').append(
+          '<option value="' + location.code + '">' + location.name + '</option>'
+        );
+      });
+    }
+  },
+  error: function(xhr, status, error) {
+    console.error('AJAX Error:', error);
+  }
+});
+
+================================================================================
+EXAMPLE 3: INTEGRATING MAP WITH LOCATIONS
+================================================================================
+
+HTML CODE:
+----------
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Barangay Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+        #map { height: 500px; width: 100%; }
+    </style>
+</head>
+<body>
+    <h1>Bago City Barangay Map</h1>
+    <div id="map"></div>
+
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([10.5363, 122.8312], 12);
+        
+        // Add tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        // Load barangay locations
+        fetch('get_locations.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Add markers for each barangay
+                    data.data.forEach(location => {
+                        L.marker([location.latitude, location.longitude])
+                            .addTo(map)
+                            .bindPopup(`
+                                <strong>${location.name}</strong><br>
+                                District: ${location.district}<br>
+                                Code: ${location.code}
+                            `);
+                    });
+                }
+            })
+            .catch(error => console.error('Error loading locations:', error));
+    </script>
+</body>
+</html>
+
+
+================================================================================
+EXAMPLE 4: FORM AUTO-SAVE FEATURE USAGE
+================================================================================
+
+SCENARIO: User is filling out land registration form
+-------------------------------------------------
+
+1. User starts filling the form:
+   - Name: Maria Santos
+   - Address: 456 Poblacion Street
+   
+2. User gets interrupted and closes browser
+   
+3. User returns later and opens land_registration.php
+
+RESULT: ✅ All previously entered data is restored!
+
+
+HOW IT WORKS (BEHIND THE SCENES):
+----------------------------------
+// Form data is automatically saved to localStorage every 30 seconds
+function saveFormData() {
+    const formData = {
+        fname: document.getElementById('fname').value,
+        mname: document.getElementById('mname').value,
+        lname: document.getElementById('lname').value,
+        address: document.getElementById('address').value,
+        // ... all other fields
+    };
+    localStorage.setItem('landRegistrationFormData', JSON.stringify(formData));
+}
+
+// Data is restored when page loads
+function restoreFormData() {
+    const savedData = localStorage.getItem('landRegistrationFormData');
+    if (savedData) {
+        const formData = JSON.parse(savedData);
+        document.getElementById('fname').value = formData.fname || '';
+        document.getElementById('mname').value = formData.mname || '';
+        // ... restore all fields
+    }
+}
+
+// Data is cleared on successful submission
+if (submissionSuccess) {
+    localStorage.removeItem('landRegistrationFormData');
+}
+
+
+================================================================================
+EXAMPLE 5: ADDING MULTIPLE CO-OWNERS
+================================================================================
+
+SCENARIO: Property has 3 owners
+-------------------------------
+
+1. Fill in main owner:
+   - First Name: Pedro
+   - Last Name: Reyes
+   
+2. Click "Add Co-Owner" button
+
+3. Fill in co-owner 1:
+   - First Name: Maria
+   - Last Name: Reyes
+   
+4. Click "Add Co-Owner" again
+
+5. Fill in co-owner 2:
+   - First Name: Jose
+   - Last Name: Reyes
+   
+6. Submit form
+
+RESULT: ✅ All 3 owners are registered with the property!
+
+
+JAVASCRIPT CODE:
+----------------
+// Add co-owner dynamically
+function addCoOwner() {
+    const coOwnerIndex = document.querySelectorAll('.co-owner-section').length + 1;
+    
+    const coOwnerHTML = `
+        <div class="co-owner-section">
+            <h4>Co-Owner ${coOwnerIndex}</h4>
+            <input type="text" name="co_owner_fname[]" placeholder="First Name">
+            <input type="text" name="co_owner_lname[]" placeholder="Last Name">
+            <button type="button" onclick="removeCoOwner(this)">Remove</button>
+        </div>
+    `;
+    
+    document.getElementById('co-owners-container').insertAdjacentHTML('beforeend', coOwnerHTML);
+}
+
+
+================================================================================
+EXAMPLE 6: COMPLETE PROPERTY REGISTRATION FLOW
+================================================================================
+
+STEP-BY-STEP PROCESS:
+---------------------
+
+STEP 1: PROPERTY OWNER INFORMATION
+-----------------------------------
+First Name:        Juan
+Middle Name:       dela
+Last Name:         Cruz
+Address:           123 Main St, Bago City
+TIN:               123-456-789
+Telephone:         (034) 123-4567
+Contact:           09123456789
+Email:             juan.cruz@email.com
+
+
+STEP 2: PROPERTY LOCATION
+--------------------------
+Region:            Region VI (Western Visayas)
+Province:          Negros Occidental
+City:              Bago City
+Barangay:          POBLACION
+Street Address:    Main Street
+Latitude:          10.5363
+Longitude:         122.8312
+
+
+STEP 3: PROPERTY DETAILS
+------------------------
+Property Type:     Land
+Classification:    Residential
+PIN:               144-01-0001-12-345
+Lot Number:        Lot 10 Block 5
+Title Number:      T-12345
+TDN:               2025-0001-001
+Area:              500.00 sq.m
+Actual Use:        Residential House
+
+
+STEP 4: PROPERTY BOUNDARIES
+---------------------------
+North:             Lot 11
+East:              Main Street
+South:             Lot 9
+West:              Creek
+
+
+STEP 5: ADDITIONAL INFORMATION
+-------------------------------
+Remarks:           New construction, no existing tax records
+Unit Value:        5,000.00 per sq.m
+Total Land Value:  2,500,000.00
+
+
+STEP 6: CO-OWNERS (Optional)
+-----------------------------
+Co-Owner 1:
+  - Name: Maria dela Cruz
+  - Contact: 09234567890
+  - Address: Same as above
+
+Co-Owner 2:
+  - Name: Jose dela Cruz
+  - Contact: 09345678901
+  - Address: Same as above
+
+
+STEP 7: SUBMIT
+---------------
+Click "Submit Registration" button
+
+
+EXPECTED OUTCOME:
+-----------------
+✅ Registration saved to database (pending_registrations table)
+✅ Status: PENDING
+✅ Notification sent to admin
+✅ Confirmation message shown
+✅ Form data cleared from localStorage
+✅ Property awaits admin approval
+
+
+================================================================================
+EXAMPLE 7: DATABASE QUERIES
+================================================================================
+
+A. CHECK PENDING REGISTRATIONS:
+-------------------------------
+SELECT * FROM pending_registrations 
+WHERE status = 'pending' 
+ORDER BY submitted_at DESC;
+
+
+B. GET ALL BARANGAY LOCATIONS:
+------------------------------
+SELECT barangay_id, district, code, name, latitude, longitude 
+FROM barangay 
+WHERE latitude IS NOT NULL 
+ORDER BY district, name;
+
+
+C. APPROVE A REGISTRATION:
+--------------------------
+UPDATE pending_registrations 
+SET status = 'approved', 
+    processed_at = NOW(), 
+    processed_by = 1,
+    admin_remarks = 'Documents verified and approved'
+WHERE id = 1;
+
+
+D. COUNT REGISTRATIONS BY STATUS:
+---------------------------------
+SELECT 
+    status, 
+    COUNT(*) as total,
+    COUNT(CASE WHEN submitted_at > DATE_SUB(NOW(), INTERVAL 7 DAY) THEN 1 END) as this_week
+FROM pending_registrations 
+GROUP BY status;
+
+
+================================================================================
+EXAMPLE 8: ERROR HANDLING
+================================================================================
+
+COMMON ERRORS AND SOLUTIONS:
+----------------------------
+
+ERROR 1: "Database connection failed"
+SOLUTION: Check db_connect.php configuration
+         Verify MySQL is running
+         Check credentials
+
+ERROR 2: "API returned empty data"
+SOLUTION: Check if barangay table has data with coordinates
+         Run: SELECT COUNT(*) FROM barangay WHERE latitude IS NOT NULL
+
+ERROR 3: "Form data not persisting"
+SOLUTION: Check if localStorage is enabled in browser
+         Clear browser cache
+         Check browser console for JavaScript errors
+
+ERROR 4: "Map not displaying"
+SOLUTION: Verify internet connection (for map tiles)
+         Check Leaflet.js is loaded
+         Verify div#map exists in HTML
+
+ERROR 5: "Duplicate PIN error"
+SOLUTION: PIN must be unique
+         System auto-generates unique PINs
+         Check existing PINs in database
+
+
+================================================================================
+EXAMPLE 9: TESTING CHECKLIST
+================================================================================
+
+BEFORE GOING LIVE:
+------------------
+☐ Test get_locations.php in browser
+☐ Verify API returns correct JSON format
+☐ Test land registration form loading
+☐ Test form auto-save (wait 30 seconds, refresh page)
+☐ Test form submission with all fields
+☐ Test form submission with minimal required fields
+☐ Test adding/removing co-owners
+☐ Test map initialization and markers
+☐ Test PIN auto-generation
+☐ Verify data saves to pending_registrations table
+☐ Test on different browsers (Chrome, Firefox, Edge)
+☐ Test on mobile devices
+☐ Test with slow internet connection
+☐ Verify backup file exists
+
+
+TEST DATA EXAMPLE:
+------------------
+Owner: Test User
+Address: Test Address 123
+PIN: 144-01-0001-99-999
+Lot: TEST-LOT-001
+Title: T-TEST-001
+TDN: 2025-TEST-001
+Type: Land
+Class: Residential
+Barangay: POBLACION
+Area: 100.00
+
+
+================================================================================
+EXAMPLE 10: ROLLBACK PROCEDURE
+================================================================================
+
+IF SOMETHING GOES WRONG:
+------------------------
+
+METHOD 1: Using File Manager
+-----------------------------
+1. Navigate to: C:\xampp123\htdocs\capstone1\
+2. Delete current land_registration.php
+3. Rename: land_registration.php.backup_20251009_111748
+   To: land_registration.php
+
+
+METHOD 2: Using PowerShell
+---------------------------
+cd C:\xampp123\htdocs\capstone1
+Copy-Item "land_registration.php.backup_20251009_111748" "land_registration.php" -Force
+
+
+METHOD 3: Using Command Prompt
+-------------------------------
+cd C:\xampp123\htdocs\capstone1
+copy /Y "land_registration.php.backup_20251009_111748" "land_registration.php"
+
+
+VERIFY ROLLBACK:
+----------------
+1. Refresh land_registration.php in browser
+2. Check if old version is restored
+3. Verify functionality
+
+
+================================================================================
+QUICK REFERENCE
+================================================================================
+
+FILE LOCATIONS:
+--------------
+Land Registration:    land_registration.php
+Location API:         get_locations.php
+Database Config:      db_connect.php
+Documentation:        INTEGRATION_SUMMARY.md
+Test Script:          test_integration.php
+This File:            INTEGRATION_EXAMPLES.txt
+
+URLs:
+-----
+Registration Form:    http://localhost/capstone1/land_registration.php
+Location API:         http://localhost/capstone1/get_locations.php
+Test Page:           http://localhost/capstone1/test_integration.php
+
+DATABASE TABLES:
+---------------
+Barangays:            barangay
+Pending Registrations: pending_registrations
+Approved Properties:  property
+Property Owners:      owner
+
+SUPPORT:
+--------
+Check logs:           C:\xampp123\htdocs\capstone1\logs\
+Check errors:         Browser Console (F12)
+Database:             phpMyAdmin (http://localhost/phpmyadmin)
+
+
+================================================================================
+END OF EXAMPLES
+================================================================================
+
+For more information, see INTEGRATION_SUMMARY.md
+
+Last Updated: October 9, 2025
+System Version: 1.0
+Status: Production Ready ✅
+
+
+
+
+
+
+

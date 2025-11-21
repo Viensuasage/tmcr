@@ -1,0 +1,229 @@
+/* Custom sidebar styling - scroll prevention and consistency */
+.main-sidebar {
+    overflow: hidden !important;
+    height: 100vh !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1000 !important;
+    width: 250px !important;
+}
+
+.main-sidebar .sidebar {
+    overflow: hidden !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+
+.main-sidebar .nav-sidebar {
+    overflow: hidden !important;
+    max-height: calc(100vh - 100px) !important;
+}
+
+.main-sidebar .nav-pills {
+    overflow: hidden !important;
+    max-height: calc(100vh - 100px) !important;
+}
+
+/* Ensure content wrapper consistency across all modules */
+.content-wrapper {
+    margin-left: 250px !important;
+    min-height: 100vh !important;
+    transition: margin-left 0.3s ease-in-out !important;
+}
+
+.main-header {
+    margin-left: 250px !important;
+    z-index: 1030 !important;
+    transition: margin-left 0.3s ease-in-out !important;
+}
+
+/* Ensure sidebar is always visible */
+.sidebar {
+    display: block !important;
+    position: relative !important;
+}
+
+/* Fix wrapper layout */
+.wrapper {
+    position: relative !important;
+    min-height: 100vh !important;
+}
+
+/* Mobile responsiveness - Let responsive.css handle this */
+@media (max-width: 991.98px) {
+    .content-wrapper {
+        margin-left: 0 !important;
+        padding: 10px !important;
+    }
+    
+    .main-header {
+        margin-left: 0 !important;
+    }
+    
+    /* Ensure sidebar is above content on mobile */
+    .main-sidebar {
+        will-change: transform;
+    }
+    
+    /* Make sure the hamburger menu is always visible and clickable */
+    [data-widget="pushmenu"] {
+        display: block !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+}
+
+/* Make sidebar text white for better visibility - more specific selectors */
+.main-sidebar .nav-link,
+.main-sidebar .nav-link p,
+.main-sidebar .nav-link span,
+.main-sidebar .nav-sidebar .nav-link,
+.main-sidebar .nav-sidebar .nav-link p,
+.main-sidebar .nav-sidebar .nav-link span {
+    color: #ffffff !important;
+}
+
+.main-sidebar .nav-link i,
+.main-sidebar .nav-sidebar .nav-link i,
+.main-sidebar .nav-link .nav-icon,
+.main-sidebar .nav-sidebar .nav-link .nav-icon {
+    color: #ffffff !important;
+}
+
+.main-sidebar .nav-link:hover,
+.main-sidebar .nav-link:hover p,
+.main-sidebar .nav-link:hover span {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.main-sidebar .nav-link:hover i,
+.main-sidebar .nav-link:hover .nav-icon {
+    color: #ffffff !important;
+}
+
+/* Active state - blue background with white icon */
+.main-sidebar .nav-link.active {
+    background-color: #007bff !important;
+    color: #ffffff !important;
+    border-radius: 4px !important;
+    margin: 2px 8px !important;
+}
+
+.main-sidebar .nav-link.active i {
+    color: #ffffff !important;
+}
+
+.main-sidebar .nav-link.active:hover {
+    background-color: #0056b3 !important;
+    color: #ffffff !important;
+}
+
+/* Completely disable sidebar scrolling */
+.main-sidebar .nav-pills .nav-item {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+/* Force no scrolling on all sidebar elements */
+.main-sidebar,
+.main-sidebar .sidebar,
+.main-sidebar .nav-sidebar,
+.main-sidebar .nav-pills,
+.main-sidebar .nav {
+    overflow: hidden !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+/* Allow content to be visible but prevent scrolling */
+.main-sidebar .nav-pills {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    max-height: calc(100vh - 100px) !important;
+}
+
+.main-sidebar::-webkit-scrollbar,
+.main-sidebar .sidebar::-webkit-scrollbar,
+.main-sidebar .nav-sidebar::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Ensure content fits without scrolling */
+.main-sidebar .nav-pills {
+    max-height: calc(100vh - 100px) !important;
+    overflow: hidden !important;
+}
+
+/* Additional scroll prevention */
+.main-sidebar {
+    touch-action: none !important;
+    overscroll-behavior: none !important;
+}
+
+/* Force white text on all sidebar elements - override AdminLTE defaults */
+.main-sidebar .nav-link p,
+.main-sidebar .nav-sidebar .nav-link p,
+.main-sidebar .nav-item .nav-link p,
+.main-sidebar .nav-item .nav-link span,
+.main-sidebar .nav-item .nav-link {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+}
+
+/* Override any AdminLTE sidebar text colors */
+.sidebar-dark-primary .nav-link,
+.sidebar-dark-primary .nav-link p,
+.sidebar-dark-primary .nav-sidebar .nav-link,
+.sidebar-dark-primary .nav-sidebar .nav-link p {
+    color: #ffffff !important;
+}
+
+/* Ensure icons are also white */
+.main-sidebar .nav-link i,
+.main-sidebar .nav-sidebar .nav-link i,
+.sidebar-dark-primary .nav-link i,
+.sidebar-dark-primary .nav-sidebar .nav-link i {
+    color: #ffffff !important;
+}
+
+
+/* Profile dropdown styling */
+.profile-img-nav {
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    transition: all 0.3s ease !important;
+}
+
+.profile-img-nav:hover {
+    border-color: #4facfe !important;
+    box-shadow: 0 0 0 2px rgba(79, 172, 254, 0.3) !important;
+}
+
+.navbar-nav .dropdown-menu {
+    border: none !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 12px !important;
+    padding: 8px 0 !important;
+    margin-top: 8px !important;
+}
+
+.navbar-nav .dropdown-item {
+    padding: 10px 20px !important;
+    transition: all 0.3s ease !important;
+    color: #4a5568 !important;
+}
+
+.navbar-nav .dropdown-item:hover {
+    background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1)) !important;
+    color: #4facfe !important;
+    transform: translateX(5px) !important;
+}
+
+.navbar-nav .dropdown-item i {
+    color: #4facfe !important;
+    width: 16px !important;
+}

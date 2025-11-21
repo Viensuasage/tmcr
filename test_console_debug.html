@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .debug { background: #f8f9fa; padding: 10px; border-radius: 3px; margin: 10px 0; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h2>🔍 Console Debug Test</h2>
+    <p>This page tests what data is actually being received by the JavaScript.</p>
+    
+    <div class="test-section">
+        <h3>📊 Test AJAX Data Reception</h3>
+        <button onclick="testAjaxReception()">Test AJAX Data Reception</button>
+        <div id="receptionResults"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>📊 Test Field Mapping</h3>
+        <button onclick="testFieldMapping()">Test Field Mapping</button>
+        <div id="mappingResults"></div>
+    </div>
+
+    <script>
+        function testAjaxReception() {
+            // Test with a known registration ID that has images
+            var registrationId = 93; // This should have images based on our test
+            
+            fetch('test_ajax_response.php?id=' + registrationId)
+                .then(response => response.json())
+                .then(data => {
+                    console.log('=== AJAX RECEPTION TEST ===');
+                    console.log('Full data object:', data);
+                    console.log('data.property_images:', data.property_images);
+                    console.log('data.id_image:', data.id_image);
+                    console.log('data.property_images type:', typeof data.property_images);
+                    console.log('data.id_image type:', typeof data.id_image);
+                    console.log('data.property_images length:', data.property_images ? data.property_images.length : 0);
+                    console.log('data.id_image length:', data.id_image ? data.id_image.length : 0);
+                    console.log('==========================');
+                    
+                    var html = '<div class="debug">';
+                    html += '<h4>AJAX Reception Test Results:</h4>';
+                    html += '<p><strong>Registration ID:</strong> ' + data.id + '</p>';
+                    html += '<p><strong>Name:</strong> ' + data.fname + ' ' + data.lname + '</p>';
+                    html += '<p><strong>Property Images:</strong> ' + (data.property_images || 'NULL') + '</p>';
+                    html += '<p><strong>Property Images Type:</strong> ' + typeof data.property_images + '</p>';
+                    html += '<p><strong>Property Images Length:</strong> ' + (data.property_images ? data.property_images.length : 0) + '</p>';
+                    html += '<p><strong>ID Image:</strong> ' + (data.id_image || 'NULL') + '</p>';
+                    html += '<p><strong>ID Image Type:</strong> ' + typeof data.id_image + '</p>';
+                    html += '<p><strong>ID Image Length:</strong> ' + (data.id_image ? data.id_image.length : 0) + '</p>';
+                    html += '<h5>All Image-Related Fields:</h5>';
+                    html += '<pre>';
+                    for (var key in data) {
+                        if (key.toLowerCase().includes('image') || key.toLowerCase().includes('photo') || key.toLowerCase().includes('upload')) {
+                            html += key + ': ' + data[key] + '\n';
+                        }
+                    }
+                    html += '</pre>';
+                    html += '</div>';
+                    
+                    document.getElementById('receptionResults').innerHTML = html;
+                })
+                .catch(error => {
+                    document.getElementById('receptionResults').innerHTML = 
+                        '<div class="debug"><p style="color: red;">AJAX Error: ' + error.message + '</p></div>';
+                });
+        }
+        
+        function testFieldMapping() {
+            // Test the exact same data that was received from the AJAX response
+            var data = {
+                "id": "93",
+                "fname": "Paul Joshua",
+                "lname": "Candelario",
+                "property_images": "[\"uploads\\/property_images\\/68f09cf28dc68_1760599282.jpg\"]",
+                "id_image": "uploads/id_images/id_68f09cf28df59_1760599282.jpg"
+            };
+            
+            console.log('=== FIELD MAPPING TEST ===');
+            console.log('Original data:', data);
+            console.log('data.property_images:', data.property_images);
+            console.log('data.id_image:', data.id_image);
+            console.log('data.property_images type:', typeof data.property_images);
+            console.log('data.id_image type:', typeof data.id_image);
+            console.log('data.property_images length:', data.property_images ? data.property_images.length : 0);
+            console.log('data.id_image length:', data.id_image ? data.id_image.length : 0);
+            
+            // Use the exact same field mapping as pending_registrations.php
+            var propertyImagesField = data.property_images || data.property_photos || data.property_photo || data.images || data.photos || '';
+            var idImageField = data.id_image || data.upload_your_id || data.id_document || data.id_photo || data.owner_id || '';
+            
+            console.log('propertyImagesField result:', propertyImagesField);
+            console.log('idImageField result:', idImageField);
+            console.log('propertyImagesField type:', typeof propertyImagesField);
+            console.log('idImageField type:', typeof idImageField);
+            console.log('========================');
+            
+            var html = '<div class="debug">';
+            html += '<h4>Field Mapping Test Results:</h4>';
+            html += '<p><strong>Original property_images:</strong> ' + data.property_images + '</p>';
+            html += '<p><strong>Original id_image:</strong> ' + data.id_image + '</p>';
+            html += '<p><strong>Mapped propertyImagesField:</strong> ' + propertyImagesField + '</p>';
+            html += '<p><strong>Mapped idImageField:</strong> ' + idImageField + '</p>';
+            html += '<p><strong>Property Images Field Type:</strong> ' + typeof propertyImagesField + '</p>';
+            html += '<p><strong>ID Image Field Type:</strong> ' + typeof idImageField + '</p>';
+            html += '<p><strong>Property Images Field Length:</strong> ' + (propertyImagesField ? propertyImagesField.length : 0) + '</p>';
+            html += '<p><strong>ID Image Field Length:</strong> ' + (idImageField ? idImageField.length : 0) + '</p>';
+            html += '</div>';
+            
+            document.getElementById('mappingResults').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

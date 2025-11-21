@@ -1,0 +1,344 @@
+=== EMAIL ===
+To: patriciovivien04@gmail.com
+Subject: Password Reset Request - TMCR & GIS Property Owner Portal
+Time: 2025-10-08 21:04:05
+From: TMCR & GIS Property Management <noreply@tmcr-gis.com>
+Message:
+
+                    <html>
+                    <head>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                            .header { background: #28a745; color: white; padding: 20px; text-align: center; border-radius: 5px 5px 0 0; }
+                            .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 5px 5px; }
+                            .button { display: inline-block; padding: 12px 30px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+                            .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #6c757d; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class='container'>
+                            <div class='header'>
+                                <h2>Password Reset Request</h2>
+                            </div>
+                            <div class='content'>
+                                <p>Hello paul paul,</p>
+                                <p>We received a request to reset your password for your Property Owner account in the TMCR & GIS Property Management System.</p>
+                                <p>Click the button below to reset your password:</p>
+                                <p style='text-align: center;'>
+                                    <a href='http://localhost/reset_password_owner.php?token=457687b098f7485795c64faf53999ba4a14b92f6f712555abb22921cbd83d49f' class='button'>Reset Password</a>
+                                </p>
+                                <p>Or copy and paste this link into your browser:</p>
+                                <p style='word-break: break-all; color: #28a745;'>http://localhost/reset_password_owner.php?token=457687b098f7485795c64faf53999ba4a14b92f6f712555abb22921cbd83d49f</p>
+                                <p><strong>This link will expire in 1 hour.</strong></p>
+                                <p>If you didn't request this password reset, please ignore this email. Your password will remain unchanged.</p>
+                            </div>
+                            <div class='footer'>
+                                <p>&copy; 2025 TMCR & GIS Property Management System. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                
+================
+
+=== EMAIL ===
+To: patriciovivien04@gmail.com
+Subject: Password Reset Request - TMCR & GIS Property Owner Portal
+Time: 2025-10-08 21:04:23
+From: TMCR & GIS Property Management <noreply@tmcr-gis.com>
+Message:
+
+                    <html>
+                    <head>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                            .header { background: #28a745; color: white; padding: 20px; text-align: center; border-radius: 5px 5px 0 0; }
+                            .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 5px 5px; }
+                            .button { display: inline-block; padding: 12px 30px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+                            .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #6c757d; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class='container'>
+                            <div class='header'>
+                                <h2>Password Reset Request</h2>
+                            </div>
+                            <div class='content'>
+                                <p>Hello paul paul,</p>
+                                <p>We received a request to reset your password for your Property Owner account in the TMCR & GIS Property Management System.</p>
+                                <p>Click the button below to reset your password:</p>
+                                <p style='text-align: center;'>
+                                    <a href='http://localhost/reset_password_owner.php?token=1a9f33de1609de894761f438f745b5fda9198c0379c749ebddd9ea144fe1570c' class='button'>Reset Password</a>
+                                </p>
+                                <p>Or copy and paste this link into your browser:</p>
+                                <p style='word-break: break-all; color: #28a745;'>http://localhost/reset_password_owner.php?token=1a9f33de1609de894761f438f745b5fda9198c0379c749ebddd9ea144fe1570c</p>
+                                <p><strong>This link will expire in 1 hour.</strong></p>
+                                <p>If you didn't request this password reset, please ignore this email. Your password will remain unchanged.</p>
+                            </div>
+                            <div class='footer'>
+                                <p>&copy; 2025 TMCR & GIS Property Management System. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                
+================
+
+=== EMAIL ===
+To: patriciovivien04@gmail.com
+Subject: Password Reset Request - TMCR & GIS Property Owner Portal
+Time: 2025-10-08 21:06:04
+From: TMCR & GIS Property Management <noreply@tmcr-gis.com>
+Message:
+
+                    <html>
+                    <head>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                            .header { background: #28a745; color: white; padding: 20px; text-align: center; border-radius: 5px 5px 0 0; }
+                            .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 5px 5px; }
+                            .button { display: inline-block; padding: 12px 30px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+                            .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #6c757d; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class='container'>
+                            <div class='header'>
+                                <h2>Password Reset Request</h2>
+                            </div>
+                            <div class='content'>
+                                <p>Hello paul paul,</p>
+                                <p>We received a request to reset your password for your Property Owner account in the TMCR & GIS Property Management System.</p>
+                                <p>Click the button below to reset your password:</p>
+                                <p style='text-align: center;'>
+                                    <a href='http://localhost/reset_password_owner.php?token=3ae23e3736248e09178f48ffdf039cc6f2874c3a597faa3d0c4e3ea49641a907' class='button'>Reset Password</a>
+                                </p>
+                                <p>Or copy and paste this link into your browser:</p>
+                                <p style='word-break: break-all; color: #28a745;'>http://localhost/reset_password_owner.php?token=3ae23e3736248e09178f48ffdf039cc6f2874c3a597faa3d0c4e3ea49641a907</p>
+                                <p><strong>This link will expire in 1 hour.</strong></p>
+                                <p>If you didn't request this password reset, please ignore this email. Your password will remain unchanged.</p>
+                            </div>
+                            <div class='footer'>
+                                <p>&copy; 2025 TMCR & GIS Property Management System. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                
+================
+
+=== EMAIL ===
+To: patriciovivien04@gmail.com
+Subject: Password Reset Request - TMCR & GIS Property Owner Portal
+Time: 2025-10-08 21:06:13
+From: TMCR & GIS Property Management <noreply@tmcr-gis.com>
+Message:
+
+                    <html>
+                    <head>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                            .header { background: #28a745; color: white; padding: 20px; text-align: center; border-radius: 5px 5px 0 0; }
+                            .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 5px 5px; }
+                            .button { display: inline-block; padding: 12px 30px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+                            .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #6c757d; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class='container'>
+                            <div class='header'>
+                                <h2>Password Reset Request</h2>
+                            </div>
+                            <div class='content'>
+                                <p>Hello paul paul,</p>
+                                <p>We received a request to reset your password for your Property Owner account in the TMCR & GIS Property Management System.</p>
+                                <p>Click the button below to reset your password:</p>
+                                <p style='text-align: center;'>
+                                    <a href='http://localhost/reset_password_owner.php?token=67e135a61e369c9af154730523608503f552ce5067b8aeba5f0b99d45df5f980' class='button'>Reset Password</a>
+                                </p>
+                                <p>Or copy and paste this link into your browser:</p>
+                                <p style='word-break: break-all; color: #28a745;'>http://localhost/reset_password_owner.php?token=67e135a61e369c9af154730523608503f552ce5067b8aeba5f0b99d45df5f980</p>
+                                <p><strong>This link will expire in 1 hour.</strong></p>
+                                <p>If you didn't request this password reset, please ignore this email. Your password will remain unchanged.</p>
+                            </div>
+                            <div class='footer'>
+                                <p>&copy; 2025 TMCR & GIS Property Management System. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                
+================
+
+=== EMAIL TO SEND ===
+To: patriciovivien04@gmail.com
+Subject: Test Email - TMCR & GIS System
+Time: 2025-10-08 21:07:40
+From: TMCR & GIS Property Management <noreply@tmcr-gis.com>
+Message:
+
+        <html>
+        <body>
+            <h2>Test Email</h2>
+            <p>This is a test email to verify that the password reset system is working.</p>
+            <p><strong>Time:</strong> 2025-10-08 21:07:38</p>
+            <p><strong>System:</strong> TMCR & GIS Property Management</p>
+        </body>
+        </html>
+    
+================
+
+=== EMAIL TO SEND ===
+To: patriciovivien04@gmail.com
+Subject: Test Email - TMCR & GIS System
+Time: 2025-10-08 21:09:29
+From: TMCR & GIS Property Management <noreply@tmcr-gis.com>
+Message:
+
+        <html>
+        <body>
+            <h2>Test Email</h2>
+            <p>This is a test email to verify that the password reset system is working.</p>
+            <p><strong>Time:</strong> 2025-10-08 21:09:29</p>
+            <p><strong>System:</strong> TMCR & GIS Property Management</p>
+        </body>
+        </html>
+    
+================
+
+=== EMAIL TO SEND ===
+To: patriciovivien04@gmail.com
+Subject: Password Reset Request - TMCR & GIS Property Owner Portal
+Time: 2025-10-08 21:10:32
+From: TMCR & GIS Property Management <noreply@tmcr-gis.com>
+Message:
+
+                    <html>
+                    <head>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                            .header { background: #28a745; color: white; padding: 20px; text-align: center; border-radius: 5px 5px 0 0; }
+                            .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 5px 5px; }
+                            .button { display: inline-block; padding: 12px 30px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+                            .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #6c757d; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class='container'>
+                            <div class='header'>
+                                <h2>Password Reset Request</h2>
+                            </div>
+                            <div class='content'>
+                                <p>Hello paul paul,</p>
+                                <p>We received a request to reset your password for your Property Owner account in the TMCR & GIS Property Management System.</p>
+                                <p>Click the button below to reset your password:</p>
+                                <p style='text-align: center;'>
+                                    <a href='http://localhost/reset_password_owner.php?token=71c5916bffd8c149ef7df59eece7a2f32de550eb2558c420313172ba69c75551' class='button'>Reset Password</a>
+                                </p>
+                                <p>Or copy and paste this link into your browser:</p>
+                                <p style='word-break: break-all; color: #28a745;'>http://localhost/reset_password_owner.php?token=71c5916bffd8c149ef7df59eece7a2f32de550eb2558c420313172ba69c75551</p>
+                                <p><strong>This link will expire in 1 hour.</strong></p>
+                                <p>If you didn't request this password reset, please ignore this email. Your password will remain unchanged.</p>
+                            </div>
+                            <div class='footer'>
+                                <p>&copy; 2025 TMCR & GIS Property Management System. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                
+================
+
+=== EMAIL TO SEND ===
+To: patriciovivien04@gmail.com
+Subject: Password Reset Request - TMCR & GIS Property Owner Portal
+Time: 2025-10-08 22:55:26
+From: TMCR & GIS Property Management <noreply@tmcr-gis.com>
+Message:
+
+                    <html>
+                    <head>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                            .header { background: #28a745; color: white; padding: 20px; text-align: center; border-radius: 5px 5px 0 0; }
+                            .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 5px 5px; }
+                            .button { display: inline-block; padding: 12px 30px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+                            .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #6c757d; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class='container'>
+                            <div class='header'>
+                                <h2>Password Reset Request</h2>
+                            </div>
+                            <div class='content'>
+                                <p>Hello paul paul,</p>
+                                <p>We received a request to reset your password for your Property Owner account in the TMCR & GIS Property Management System.</p>
+                                <p>Click the button below to reset your password:</p>
+                                <p style='text-align: center;'>
+                                    <a href='http://localhost/capstone1/reset_password_owner.php?token=960869e7c4e7449927984703859df1aefc4f8f8e6cb20b7794b4fddccc3b7afa' class='button'>Reset Password</a>
+                                </p>
+                                <p>Or copy and paste this link into your browser:</p>
+                                <p style='word-break: break-all; color: #28a745;'>http://localhost/capstone1/reset_password_owner.php?token=960869e7c4e7449927984703859df1aefc4f8f8e6cb20b7794b4fddccc3b7afa</p>
+                                <p><strong>This link will expire in 1 hour.</strong></p>
+                                <p>If you didn't request this password reset, please ignore this email. Your password will remain unchanged.</p>
+                            </div>
+                            <div class='footer'>
+                                <p>&copy; 2025 TMCR & GIS Property Management System. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                
+================
+
+=== EMAIL TO SEND ===
+To: patriciovivien04@gmail.com
+Subject: Password Reset Request - TMCR & GIS Property Owner Portal
+Time: 2025-10-08 23:14:22
+From: TMCR & GIS Property Management <noreply@tmcr-gis.com>
+Message:
+
+                    <html>
+                    <head>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                            .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                            .header { background: #28a745; color: white; padding: 20px; text-align: center; border-radius: 5px 5px 0 0; }
+                            .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 5px 5px; }
+                            .button { display: inline-block; padding: 12px 30px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+                            .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #6c757d; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class='container'>
+                            <div class='header'>
+                                <h2>Password Reset Request</h2>
+                            </div>
+                            <div class='content'>
+                                <p>Hello paul paul,</p>
+                                <p>We received a request to reset your password for your Property Owner account in the TMCR & GIS Property Management System.</p>
+                                <p>Click the button below to reset your password:</p>
+                                <p style='text-align: center;'>
+                                    <a href='http://localhost/reset_password_owner.php?token=d3765cf60134b6b7a440b5d51b79b3f9d2cf11c938bcf2f7a87b99f9ee42b096' class='button'>Reset Password</a>
+                                </p>
+                                <p>Or copy and paste this link into your browser:</p>
+                                <p style='word-break: break-all; color: #28a745;'>http://localhost/reset_password_owner.php?token=d3765cf60134b6b7a440b5d51b79b3f9d2cf11c938bcf2f7a87b99f9ee42b096</p>
+                                <p><strong>This link will expire in 1 hour.</strong></p>
+                                <p>If you didn't request this password reset, please ignore this email. Your password will remain unchanged.</p>
+                            </div>
+                            <div class='footer'>
+                                <p>&copy; 2025 TMCR & GIS Property Management System. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </body>
+                    </html>
+                
+================
+

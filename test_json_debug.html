@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Endpoint Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🔍 JSON Endpoint Debug Test</h1>
+    
+    <div class="test-section info">
+        <h3>📋 Test Information</h3>
+        <p>This page will test the <code>test_json.php</code> endpoint to identify why it's returning HTML instead of JSON.</p>
+        <p><strong>Expected:</strong> JSON response with success message</p>
+        <p><strong>Current Issue:</strong> Receiving HTML/DOCTYPE instead of JSON</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>🧪 Test JSON Endpoint</h3>
+        <button onclick="testJSONEndpoint()">Test JSON Endpoint</button>
+        <button onclick="testWithFetch()">Test with Fetch API</button>
+        <button onclick="testWithXMLHttpRequest()">Test with XMLHttpRequest</button>
+    </div>
+    
+    <div class="test-section">
+        <h3>📊 Test Results</h3>
+        <div id="results"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>🔗 Direct Links</h3>
+        <p><a href="test_json.php" target="_blank">Open test_json.php directly</a></p>
+        <p><a href="pending_registrations.php" target="_blank">Back to Pending Registrations</a></p>
+    </div>
+
+    <script>
+        function addResult(title, content, type = 'info') {
+            const resultsDiv = document.getElementById('results');
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `test-section ${type}`;
+            resultDiv.innerHTML = `
+                <h4>${title}</h4>
+                <pre>${content}</pre>
+            `;
+            resultsDiv.appendChild(resultDiv);
+        }
+
+        function testJSONEndpoint() {
+            addResult('🧪 Testing JSON Endpoint', 'Testing...', 'info');
+            
+            // Simple fetch test
+            fetch('test_json.php')
+                .then(response => {
+                    const result = {
+                        status: response.status,
+                        statusText: response.statusText,
+                        headers: Object.fromEntries(response.headers.entries()),
+                        url: response.url
+                    };
+                    
+                    return response.text().then(text => {
+                        result.body = text.substring(0, 500);
+                        return result;
+                    });
+                })
+                .then(data => {
+                    addResult('✅ Fetch Test Results', JSON.stringify(data, null, 2), 'success');
+                })
+                .catch(error => {
+                    addResult('❌ Fetch Test Error', error.toString(), 'error');
+                });
+        }
+
+        function testWithFetch() {
+            addResult('📡 Fetch API Test', 'Testing with detailed logging...', 'info');
+            
+            fetch('test_json.php', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'Cache-Control': 'no-cache'
+                }
+            })
+            .then(response => {
+                console.log('Response object:', response);
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                return response.text();
+            })
+            .then(text => {
+                console.log('Response text:', text);
+                addResult('📡 Response Text', text.substring(0, 1000), 'info');
+                
+                try {
+                    const json = JSON.parse(text);
+                    addResult('✅ JSON Parse Success', JSON.stringify(json, null, 2), 'success');
+                } catch (e) {
+                    addResult('❌ JSON Parse Failed', `Error: ${e.message}\n\nText: ${text.substring(0, 200)}`, 'error');
+                }
+            })
+            .catch(error => {
+                addResult('❌ Fetch Error', error.toString(), 'error');
+            });
+        }
+
+        function testWithXMLHttpRequest() {
+            addResult('📡 XMLHttpRequest Test', 'Testing with XMLHttpRequest...', 'info');
+            
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'test_json.php', true);
+            xhr.setRequestHeader('Accept', 'application/json');
+            
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    const result = {
+                        status: xhr.status,
+                        statusText: xhr.statusText,
+                        responseText: xhr.responseText.substring(0, 500),
+                        responseHeaders: xhr.getAllResponseHeaders()
+                    };
+                    
+                    if (xhr.status === 200) {
+                        try {
+                            const json = JSON.parse(xhr.responseText);
+                            addResult('✅ XMLHttpRequest Success', JSON.stringify(json, null, 2), 'success');
+                        } catch (e) {
+                            addResult('❌ XMLHttpRequest JSON Parse Failed', `Error: ${e.message}\n\nResponse: ${xhr.responseText.substring(0, 200)}`, 'error');
+                        }
+                    } else {
+                        addResult('❌ XMLHttpRequest Error', JSON.stringify(result, null, 2), 'error');
+                    }
+                }
+            };
+            
+            xhr.onerror = function() {
+                addResult('❌ XMLHttpRequest Network Error', 'Network error occurred', 'error');
+            };
+            
+            xhr.send();
+        }
+
+        // Auto-run basic test on page load
+        window.addEventListener('load', function() {
+            addResult('🚀 Page Loaded', 'Ready to test JSON endpoint. Click a test button above.', 'info');
+        });
+    </script>
+</body>
+</html>

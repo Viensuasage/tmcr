@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final AJAX Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .debug { background: #f8f9fa; padding: 10px; border-radius: 3px; margin: 10px 0; }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        .image-container { margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .image-container img { max-width: 200px; max-height: 200px; margin: 5px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h2>🔍 Final AJAX Test</h2>
+    <p>This page tests the AJAX call to see what data is received and displays the images.</p>
+    
+    <div class="debug">
+        <h3>📊 Test AJAX Call</h3>
+        <button onclick="testAjax()">Test AJAX Call</button>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function testAjax() {
+            console.log('=== STARTING FINAL AJAX TEST ===');
+            
+            // Simulate the exact AJAX call from pending_registrations.php
+            var formData = new FormData();
+            formData.append('action', 'get_registration_details');
+            formData.append('registration_id', '93');
+            
+            console.log('FormData created, making AJAX request...');
+            console.log('Action:', 'get_registration_details');
+            console.log('Registration ID:', '93');
+            
+            fetch('pending_registrations.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('AJAX Response status:', response.status);
+                console.log('AJAX Response ok:', response.ok);
+                if (!response.ok) {
+                    throw new Error('Network response was not ok: ' + response.status);
+                }
+                return response.text(); // Get as text first to see raw response
+            })
+            .then(text => {
+                console.log('Raw response text:', text);
+                console.log('Response length:', text.length);
+                
+                try {
+                    var data = JSON.parse(text);
+                    console.log('Parsed JSON data:', data);
+                    console.log('Data type:', typeof data);
+                    console.log('Data keys:', Object.keys(data));
+                    
+                    // Check for image fields
+                    console.log('=== IMAGE FIELD CHECK ===');
+                    console.log('data.property_images exists:', 'property_images' in data);
+                    console.log('data.id_image exists:', 'id_image' in data);
+                    console.log('data.property_images value:', data.property_images);
+                    console.log('data.id_image value:', data.id_image);
+                    console.log('data.property_images type:', typeof data.property_images);
+                    console.log('data.id_image type:', typeof data.id_image);
+                    
+                    // Display results
+                    var html = '<div class="debug">';
+                    html += '<h4>AJAX Test Results:</h4>';
+                    html += '<p><strong>Response Status:</strong> Success</p>';
+                    html += '<p><strong>Response Length:</strong> ' + text.length + ' characters</p>';
+                    html += '<p><strong>Data Keys:</strong> ' + Object.keys(data).length + ' fields</p>';
+                    html += '<p><strong>Property Images:</strong> ' + (data.property_images || 'NOT FOUND') + '</p>';
+                    html += '<p><strong>ID Image:</strong> ' + (data.id_image || 'NOT FOUND') + '</p>';
+                    
+                    if (data.property_images && data.id_image) {
+                        html += '<p class="success">✅ Both image fields found!</p>';
+                        
+                        // Try to display the images
+                        try {
+                            var propertyImages = JSON.parse(data.property_images);
+                            if (Array.isArray(propertyImages)) {
+                                html += '<div class="image-container">';
+                                html += '<h5>Property Images (' + propertyImages.length + ' images):</h5>';
+                                propertyImages.forEach(function(image, index) {
+                                    html += '<div style="margin: 5px; display: inline-block;">';
+                                    html += '<img src="' + image + '" alt="Property Image ' + (index + 1) + '" style="max-width: 150px; max-height: 100px; border: 1px solid #ccc;" onerror="this.style.display=\'none\'">';
+                                    html += '<p style="font-size: 10px; margin: 2px 0;">Property Image ' + (index + 1) + '</p>';
+                                    html += '</div>';
+                                });
+                                html += '</div>';
+                            }
+                        } catch (e) {
+                            html += '<p class="warning">Could not parse property images for display</p>';
+                        }
+                        
+                        if (data.id_image) {
+                            html += '<div class="image-container">';
+                            html += '<h5>ID Image:</h5>';
+                            html += '<img src="' + data.id_image + '" alt="ID Image" style="max-width: 200px; max-height: 150px; border: 1px solid #ccc;" onerror="this.style.display=\'none\'">';
+                            html += '<p style="font-size: 10px; margin: 2px 0;">ID Document</p>';
+                            html += '</div>';
+                        }
+                        
+                        html += '<p class="success">🎉 SUCCESS: Images should display in the pending registrations page!</p>';
+                        
+                    } else {
+                        html += '<p class="error">❌ Image fields missing or empty</p>';
+                        html += '<p class="error">The AJAX call is not returning the expected data.</p>';
+                    }
+                    
+                    html += '</div>';
+                    
+                    document.getElementById('results').innerHTML = html;
+                    
+                } catch (e) {
+                    console.error('JSON parsing error:', e);
+                    console.error('Raw response that failed to parse:', text);
+                    document.getElementById('results').innerHTML = 
+                        '<div class="debug"><p class="error">JSON parsing error: ' + e.message + '</p><p class="error">Raw response: ' + text.substring(0, 200) + '...</p></div>';
+                }
+            })
+            .catch(error => {
+                console.error('AJAX Error:', error);
+                document.getElementById('results').innerHTML = 
+                    '<div class="debug"><p class="error">AJAX Error: ' + error.message + '</p></div>';
+            });
+        }
+    </script>
+</body>
+</html>

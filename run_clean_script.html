@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean Operator Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .warning {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .countdown {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffc107;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗑️ Clean Operator Data</h1>
+        
+        <div class="warning">
+            <h3>⚠️ WARNING: This will delete all operator data!</h3>
+            <p>This action will:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>Delete ALL users except the Super Administrator (Vien)</li>
+                <li>Create fresh Computer Operator accounts with proper roles</li>
+                <li>Fix the empty role display issue</li>
+            </ul>
+        </div>
+        
+        <p>Click the button below to proceed with cleaning the database:</p>
+        
+        <div class="countdown" id="countdown">5</div>
+        
+        <a href="clean_operator_data.php" class="btn" id="cleanBtn" style="display: none;">
+            🧹 Clean Database Now
+        </a>
+        
+        <p><small>This will automatically redirect in <span id="timer">5</span> seconds...</small></p>
+    </div>
+
+    <script>
+        let countdown = 5;
+        const countdownElement = document.getElementById('countdown');
+        const timerElement = document.getElementById('timer');
+        const cleanBtn = document.getElementById('cleanBtn');
+        
+        const interval = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            timerElement.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(interval);
+                countdownElement.textContent = 'GO!';
+                cleanBtn.style.display = 'inline-block';
+                window.location.href = 'clean_operator_data.php';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

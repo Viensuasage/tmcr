@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "barangay": "Poblacion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[122.837,10.538],[122.838,10.538],[122.838,10.539],[122.837,10.539],[122.837,10.538]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "barangay": "Dulao"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[122.841,10.535],[122.842,10.535],[122.842,10.536],[122.841,10.536],[122.841,10.535]]]
+      }
+    }
+  ]
+}

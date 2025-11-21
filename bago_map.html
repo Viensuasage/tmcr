@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Bago City Property Mapping</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet Draw CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+    <!-- Leaflet GeometryUtil -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.geometryutil/0.9.3/leaflet.geometryutil.min.js"></script>
+
+    <style>
+        #map {
+            width: 100%;
+            height: 600px;
+        }
+        .info-box {
+            margin-top: 10px;
+            font-family: Arial, sans-serif;
+        }
+        textarea {
+            width: 100%;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<h3>Bago City Property Mapping</h3>
+<div id="map"></div>
+<div class="info-box">
+    <p><strong>Area:</strong> <span id="area">0</span> sq.m.</p>
+    <p><strong>GeoJSON:</strong></p>
+    <textarea id="geometry" rows="6" readonly></textarea>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Leaflet Draw JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+<script>
+    // Define bounds for Bago City
+    const bagoBounds = L.latLngBounds(
+        [10.400, 122.700], // Southwest
+        [10.700, 122.950]  // Northeast
+    );
+
+    // Initialize the map
+    const map = L.map('map', {
+        center: [10.530, 122.837],
+        zoom: 13,
+        maxBounds: bagoBounds,
+        maxBoundsViscosity: 1.0
+    });
+
+    // Add OpenStreetMap layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Draw the visible boundary
+    L.rectangle(bagoBounds, {
+        color: "green",
+        weight: 2,
+        fillOpacity: 0.05
+    }).addTo(map);
+
+    // Feature group for drawn items
+    const drawnItems = new L.FeatureGroup();
+    map.addLayer(drawnItems);
+
+    // Draw control
+    const drawControl = new L.Control.Draw({
+        edit: {
+            featureGroup: drawnItems
+        },
+        draw: {
+            polygon: {
+                allowIntersection: false,
+                showArea: true
+            },
+            polyline: false,
+            rectangle: false,
+            circle: false,
+            marker: false,
+            circlemarker: false
+        }
+    });
+    map.addControl(drawControl);
+
+    // On polygon draw
+    map.on('draw:created', function (e) {
+        const layer = e.layer;
+        const bounds = layer.getBounds();
+
+        // Check if drawn polygon is within Bago bounds
+        if (!bagoBounds.contains(bounds.getNorthWest()) || !bagoBounds.contains(bounds.getSouthEast())) {
+            alert("Drawing is outside Bago City limits. Please draw within bounds.");
+            return;
+        }
+
+        // Clear previous
+        drawnItems.clearLayers();
+
+        // Add new shape
+        drawnItems.addLayer(layer);
+
+        // Calculate area
+        const area = L.GeometryUtil.geodesicArea(layer.getLatLngs()[0]);
+        document.getElementById('area').textContent = area.toFixed(2);
+
+        // Show GeoJSON
+        const geojson = layer.toGeoJSON();
+        document.getElementById('geometry').value = JSON.stringify(geojson.geometry, null, 2);
+    });
+</script>
+
+</body>
+</html>

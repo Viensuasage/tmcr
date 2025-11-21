@@ -1,0 +1,10 @@
+{
+  "test_completed": true,
+  "timestamp": "2025-10-16T17:14:18.557087",
+  "total_records": 12,
+  "average_unit_value": 7632.774659855651,
+  "property_types": {
+    "Commercial": 6,
+    "Residential": 6
+  }
+}

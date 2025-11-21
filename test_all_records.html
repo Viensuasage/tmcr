@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test All Records</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .record-test { margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 3px; }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h2>🔍 Test All Records</h2>
+    <p>This page tests the AJAX call for different registration IDs to see what data is received.</p>
+    
+    <div class="test-section">
+        <h3>Test Different Records</h3>
+        <button onclick="testRecord(93)">Test Record 93</button>
+        <button onclick="testRecord(89)">Test Record 89</button>
+        <button onclick="testRecord(90)">Test Record 90</button>
+        <button onclick="testRecord(91)">Test Record 91</button>
+        <button onclick="testRecord(92)">Test Record 92</button>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function testRecord(recordId) {
+            console.log('=== TESTING RECORD ' + recordId + ' ===');
+            
+            var formData = new FormData();
+            formData.append('action', 'get_registration_details');
+            formData.append('registration_id', recordId);
+            
+            fetch('pending_registrations.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(text => {
+                console.log('Raw response for record ' + recordId + ':', text);
+                
+                try {
+                    var data = JSON.parse(text);
+                    console.log('Parsed data for record ' + recordId + ':', data);
+                    
+                    var html = '<div class="record-test">';
+                    html += '<h4>Record ' + recordId + ' Results:</h4>';
+                    html += '<p><strong>Property Images:</strong> ' + (data.property_images || 'NOT FOUND') + '</p>';
+                    html += '<p><strong>ID Image:</strong> ' + (data.id_image || 'NOT FOUND') + '</p>';
+                    html += '<p><strong>Property Images Type:</strong> ' + typeof data.property_images + '</p>';
+                    html += '<p><strong>ID Image Type:</strong> ' + typeof data.id_image + '</p>';
+                    html += '<p><strong>Property Images Length:</strong> ' + (data.property_images ? data.property_images.length : 0) + '</p>';
+                    html += '<p><strong>ID Image Length:</strong> ' + (data.id_image ? data.id_image.length : 0) + '</p>';
+                    
+                    // Test image detection logic
+                    var hasPropertyImages = false;
+                    var hasIdImage = false;
+                    
+                    if (data.property_images && 
+                        data.property_images.trim() !== '' && 
+                        data.property_images.trim() !== '[]' && 
+                        data.property_images.trim() !== 'null' &&
+                        data.property_images.trim() !== 'NULL' &&
+                        data.property_images.length > 2) {
+                        hasPropertyImages = true;
+                    }
+                    
+                    if (data.id_image && 
+                        data.id_image.trim() !== '' && 
+                        data.id_image.trim() !== 'null' &&
+                        data.id_image.trim() !== 'NULL' &&
+                        data.id_image.length > 3) {
+                        hasIdImage = true;
+                    }
+                    
+                    html += '<p><strong>Property Images Detected:</strong> <span class="' + (hasPropertyImages ? 'success' : 'error') + '">' + hasPropertyImages + '</span></p>';
+                    html += '<p><strong>ID Image Detected:</strong> <span class="' + (hasIdImage ? 'success' : 'error') + '">' + hasIdImage + '</span></p>';
+                    
+                    if (hasPropertyImages || hasIdImage) {
+                        html += '<p class="success">✅ Images should display for this record</p>';
+                    } else {
+                        html += '<p class="error">❌ No images detected for this record</p>';
+                    }
+                    
+                    html += '<details><summary>Raw Data</summary><pre>' + JSON.stringify(data, null, 2) + '</pre></details>';
+                    html += '</div>';
+                    
+                    document.getElementById('results').innerHTML = html;
+                    
+                } catch (e) {
+                    console.error('JSON parsing error for record ' + recordId + ':', e);
+                    document.getElementById('results').innerHTML = '<div class="record-test"><p class="error">JSON parsing error: ' + e.message + '</p><pre>' + text + '</pre></div>';
+                }
+            })
+            .catch(error => {
+                console.error('AJAX error for record ' + recordId + ':', error);
+                document.getElementById('results').innerHTML = '<div class="record-test"><p class="error">AJAX error: ' + error.message + '</p></div>';
+            });
+        }
+    </script>
+</body>
+</html>
